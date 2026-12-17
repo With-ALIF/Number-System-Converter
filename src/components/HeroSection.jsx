@@ -1,0 +1,37 @@
+export default function HeroSection({ activePage }) {
+  const titleMap = {
+    converter: 'Number System Converter',
+    arithmetic: 'Number System Arithmetic',
+    complements: 'Number System Complements',
+  };
+
+  return (
+    <section className="hero-section" id="top">
+      <div className="container hero-inner">
+        <div className="hero-badge">Arbitrary-Precision BigInt Engine</div>
+        <h1 className="hero-title">{titleMap[activePage] || titleMap.converter}</h1>
+        <p className="hero-subtitle">
+          {activePage === 'arithmetic' ? (
+            <>
+              Perform exact Addition, Subtraction, Multiplication, and Division
+              in Binary, Octal, Decimal, and Hexadecimal using{' '}
+              <code>BigInt</code> arithmetic.
+            </>
+          ) : activePage === 'complements' ? (
+            <>
+              1&apos;s, 2&apos;s, 7&apos;s, 8&apos;s, 9&apos;s, and 10&apos;s
+              Complement calculator with live results and step-by-step
+              explanations.
+            </>
+          ) : (
+            <>
+              Convert between Binary, Octal, Decimal, and Hexadecimal with exact{' '}
+              <code>BigInt</code> arithmetic and complete step-by-step
+              mathematical derivations.
+            </>
+          )}
+        </p>
+      </div>
+    </section>
+  );
+}
