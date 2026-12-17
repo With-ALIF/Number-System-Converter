@@ -12,7 +12,7 @@ export default function Header({ activePage, onChangePage }) {
           }}
         >
           <img
-            src="/favicon.svg"
+            src="./favicon.svg"
             alt=""
             className="brand-icon"
             width={34}
