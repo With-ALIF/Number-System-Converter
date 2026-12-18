@@ -119,6 +119,30 @@ export const NUMBER_SYSTEMS = {
     placeholder: 'e.g. FF or A.8',
     description: 'Base-16 system using 0–9 and A–F',
   },
+  base32: {
+    id: 'base32',
+    name: 'Base 32',
+    shortName: 'B32',
+    radix: 32,
+    radixSubscript: '₃₂',
+    prefix: '',
+    allowedDigits: '0–9, A–V, .',
+    pattern: /^[0-9a-vA-V]+$/,
+    placeholder: 'e.g. 7V or A.G',
+    description: 'Base-32 system using 0–9 and A–V',
+  },
+  base36: {
+    id: 'base36',
+    name: 'Base 36',
+    shortName: 'B36',
+    radix: 36,
+    radixSubscript: '₃₆',
+    prefix: '',
+    allowedDigits: '0–9, A–Z, .',
+    pattern: /^[0-9a-zA-Z]+$/,
+    placeholder: 'e.g. 73 or A.I',
+    description: 'Base-36 system using 0–9 and A–Z',
+  },
 };
 
 export const NUMBER_SYSTEM_LIST = [
@@ -138,6 +162,8 @@ export const CUSTOM_BASE_LIST = [
   NUMBER_SYSTEMS.octal,
   NUMBER_SYSTEMS.nonary,
   NUMBER_SYSTEMS.decimal,
+  NUMBER_SYSTEMS.base32,
+  NUMBER_SYSTEMS.base36,
 ];
 
 export function stripLeadingZeros(value) {
@@ -195,7 +221,7 @@ export function validateInput(rawInput, sourceBase) {
     };
   }
 
-  const canonical = sourceBase === 'hexadecimal' ? trimmed.toUpperCase() : trimmed;
+  const canonical = system.radix > 10 ? trimmed.toUpperCase() : trimmed;
   const parts = canonical.split('.');
   const rawInt = parts[0] === '' ? '0' : parts[0];
   const rawFrac = parts.length === 2 ? parts[1] : '';

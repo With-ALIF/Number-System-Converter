@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1200" height="760" fill="#F8FAFC" />
+
+  <!-- Header -->
+  <rect width="1200" height="58" fill="#FFFFFF" />
+  <line x1="0" y1="58" x2="1200" y2="58" stroke="#E2E8F0" stroke-width="1" />
+  <g transform="translate(32, 12)">
+    <rect x="1" y="1" width="32" height="32" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+    <path d="M9.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M22.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M9.5 9.5L22.5 22.5" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+    <text x="44" y="16" font-size="16" font-weight="700" fill="#0F172A">Numora</text>
+    <text x="44" y="30" font-size="11" font-weight="500" fill="#64748B">Number System Suite</text>
+  </g>
+  <g transform="translate(780, 11)">
+    <rect width="388" height="36" rx="10" fill="#F1F5F9" />
+    <rect x="4" y="4" width="92" height="28" rx="7" fill="#FFFFFF" />
+    <text x="50" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#0369A1">Converter</text>
+    <text x="145" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Arithmetic</text>
+    <text x="235" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Bitwise</text>
+    <text x="330" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Complements</text>
+  </g>
+
+  <!-- Hero -->
+  <g transform="translate(600, 84)" text-anchor="middle">
+    <rect x="-105" y="-14" width="210" height="22" rx="11" fill="#E0F2FE" />
+    <text x="0" y="1" font-size="11" font-weight="600" fill="#0369A1">Arbitrary-Precision BigInt Engine</text>
+    <text x="0" y="28" font-size="24" font-weight="700" fill="#0F172A">Number System Converter</text>
+    <text x="0" y="48" font-size="13" fill="#475569">Convert between Binary, Octal, Decimal, and Hexadecimal with exact BigInt arithmetic and step-by-step derivations.</text>
+  </g>
+
+  <!-- Left Panel: Converter + Result -->
+  <g transform="translate(32, 152)">
+    <rect width="510" height="260" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <rect x="20" y="18" width="470" height="38" rx="10" fill="#F1F5F9" />
+    <rect x="24" y="22" width="229" height="30" rx="7" fill="#FFFFFF" />
+    <text x="138" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#0369A1">Standard (2, 8, 10, 16)</text>
+    <text x="368" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Custom Base (2–10)</text>
+
+    <text x="20" y="80" font-size="13" font-weight="600" fill="#0F172A">Enter Decimal Number</text>
+    <rect x="20" y="90" width="470" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="36" y="118" font-size="17" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">255</text>
+
+    <text x="20" y="156" font-size="12" font-weight="600" fill="#0F172A">From</text>
+    <rect x="20" y="164" width="202" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="34" y="189" font-size="13" font-weight="500" fill="#0F172A">Decimal (Base 10)</text>
+
+    <rect x="234" y="164" width="42" height="40" rx="10" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="255" y="189" text-anchor="middle" font-size="16" fill="#0F172A">⇅</text>
+
+    <text x="288" y="156" font-size="12" font-weight="600" fill="#0F172A">To</text>
+    <rect x="288" y="164" width="202" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="302" y="189" font-size="13" font-weight="500" fill="#0F172A">Hexadecimal (Base 16)</text>
+
+    <rect x="20" y="216" width="368" height="32" rx="9" fill="#0284C7" />
+    <text x="204" y="237" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Convert</text>
+    <rect x="398" y="216" width="92" height="32" rx="9" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="444" y="237" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">Clear</text>
+
+    <!-- Result Card -->
+    <g transform="translate(0, 276)">
+      <rect width="510" height="290" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+      <rect x="20" y="18" width="76" height="24" rx="12" fill="#F1F5F9" />
+      <text x="58" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Decimal</text>
+      <text x="108" y="34" font-size="13" fill="#64748B">→</text>
+      <rect x="124" y="18" width="104" height="24" rx="12" fill="#E0F2FE" />
+      <text x="176" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">Hexadecimal</text>
+      <rect x="382" y="16" width="108" height="28" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+      <text x="436" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
+
+      <rect x="20" y="56" width="470" height="82" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+      <text x="36" y="80" font-size="14" fill="#64748B" font-family="ui-monospace, Menlo, monospace">255₁₀ =</text>
+      <text x="36" y="118" font-size="28" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">FF</text>
+      <text x="74" y="122" font-size="15" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">16</text>
+
+      <!-- 6 Stat Cards (3x2) -->
+      <rect x="20" y="152" width="148" height="54" rx="8" fill="#F1F5F9" />
+      <text x="30" y="170" font-size="10" font-weight="600" fill="#64748B">DECIMAL (10)</text>
+      <text x="30" y="192" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">255</text>
+
+      <rect x="181" y="152" width="148" height="54" rx="8" fill="#F1F5F9" />
+      <text x="191" y="170" font-size="10" font-weight="600" fill="#64748B">BINARY (2)</text>
+      <text x="191" y="192" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">11111111</text>
+
+      <rect x="342" y="152" width="148" height="54" rx="8" fill="#F1F5F9" />
+      <text x="352" y="170" font-size="10" font-weight="600" fill="#64748B">OCTAL (8)</text>
+      <text x="352" y="192" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">377</text>
+
+      <rect x="20" y="216" width="148" height="54" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+      <text x="30" y="234" font-size="10" font-weight="600" fill="#0369A1">HEXADECIMAL (16)</text>
+      <text x="30" y="256" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">FF</text>
+
+      <rect x="181" y="216" width="148" height="54" rx="8" fill="#F1F5F9" />
+      <text x="191" y="234" font-size="10" font-weight="600" fill="#64748B">BASE 32 (32)</text>
+      <text x="191" y="256" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">7V</text>
+
+      <rect x="342" y="216" width="148" height="54" rx="8" fill="#F1F5F9" />
+      <text x="352" y="234" font-size="10" font-weight="600" fill="#64748B">BASE 36 (36)</text>
+      <text x="352" y="256" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">73</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: Step Explanation -->
+  <g transform="translate(564, 152)">
+    <rect width="604" height="566" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="24" y="34" font-size="18" font-weight="700" fill="#0F172A">Mathematical Step-by-Step Explanation</text>
+    <text x="24" y="56" font-size="13" fill="#475569">Method: <tspan font-weight="700" fill="#0F172A">Repeated Division by 16</tspan></text>
+    <rect x="462" y="18" width="118" height="28" rx="8" fill="#F1F5F9" />
+    <text x="521" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">255₁₀ = FF₁₆</text>
+
+    <rect x="24" y="76" width="556" height="280" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="40" y="104" font-size="15" font-weight="600" fill="#0F172A">Integer Part: Repeated Division by 16</text>
+    <text x="40" y="126" font-size="13" fill="#475569">Divide the integer part repeatedly by 16 and record each remainder.</text>
+
+    <line x1="40" y1="158" x2="564" y2="158" stroke="#E2E8F0" />
+    <text x="48" y="150" font-size="11" font-weight="600" fill="#64748B">DIVISION</text>
+    <text x="200" y="150" font-size="11" font-weight="600" fill="#64748B">QUOTIENT</text>
+    <text x="340" y="150" font-size="11" font-weight="600" fill="#64748B">REMAINDER</text>
+    <text x="490" y="150" font-size="11" font-weight="600" fill="#64748B">DIGIT</text>
+
+    <line x1="40" y1="202" x2="564" y2="202" stroke="#E2E8F0" />
+    <text x="48" y="186" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">255 ÷ 16</text>
+    <text x="200" y="186" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">15</text>
+    <text x="340" y="186" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">15</text>
+    <rect x="490" y="168" width="28" height="24" rx="6" fill="#E0F2FE" />
+    <text x="504" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">F</text>
+
+    <line x1="40" y1="246" x2="564" y2="246" stroke="#E2E8F0" />
+    <text x="48" y="230" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">15 ÷ 16</text>
+    <text x="200" y="230" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">0</text>
+    <text x="340" y="230" font-size="14" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">15</text>
+    <rect x="490" y="212" width="28" height="24" rx="6" fill="#E0F2FE" />
+    <text x="504" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">F</text>
+
+    <rect x="40" y="294" width="524" height="44" rx="8" fill="#F1F5F9" />
+    <text x="56" y="321" font-size="13" font-weight="600" fill="#475569">Read remainders bottom-to-top ↑</text>
+    <text x="548" y="321" text-anchor="end" font-size="15" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">FF₁₆</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect y="730" width="1200" height="30" fill="#FFFFFF" />
+  <line x1="0" y1="730" x2="1200" y2="730" stroke="#E2E8F0" />
+  <text x="600" y="749" text-anchor="middle" font-size="11" fill="#64748B">© 2026 Numora. All rights reserved. · Developed with ❤️ by Alif</text>
+</svg>

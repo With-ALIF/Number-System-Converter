@@ -1,4 +1,9 @@
-import { bigIntToString, stringToBigInt } from './converter.js';
+import {
+  MAX_FRACTION_DIGITS,
+  bigIntToString,
+  convertRationalToBase,
+  stringToBigInt,
+} from './converter.js';
 import { NUMBER_SYSTEMS, validateInput } from './validator.js';
 
 export const ARITHMETIC_OPERATIONS = [
@@ -8,18 +13,55 @@ export const ARITHMETIC_OPERATIONS = [
   { id: 'div', symbol: '÷', label: 'Division' },
 ];
 
-function validateIntegerForArithmetic(rawInput, base, label) {
-  const res = validateInput(rawInput, base);
+function validateOperand(rawInput, base, label) {
+  const trimmed = typeof rawInput === 'string' ? rawInput.trim() : '';
+  const isNegative = trimmed.startsWith('-');
+  const unsignedRaw = isNegative ? trimmed.slice(1).trim() : trimmed;
+
+  if (isNegative && unsignedRaw.length === 0) {
+    return {
+      valid: false,
+      error: `${label}: Please enter digits after the "-" sign.`,
+    };
+  }
+
+  const res = validateInput(unsignedRaw, base);
   if (!res.valid) {
     return { valid: false, error: `${label}: ${res.error}` };
   }
-  if (res.hasFraction) {
-    return {
-      valid: false,
-      error: `${label}: Please enter a whole integer for arithmetic operations.`,
-    };
+
+  const isZero = res.integerPart === '0' && !res.hasFraction;
+  const effectiveNegative = isNegative && !isZero;
+
+  return {
+    ...res,
+    isNegative: effectiveNegative,
+    normalized: effectiveNegative ? `-${res.normalized}` : res.normalized,
+  };
+}
+
+function toRational(validation, radix) {
+  const base = BigInt(radix);
+  const fracLen = validation.fractionPart.length;
+  const den = fracLen > 0 ? base ** BigInt(fracLen) : 1n;
+  const combined = validation.integerPart + validation.fractionPart;
+  const magNum = stringToBigInt(combined, radix);
+  return { num: validation.isNegative ? -magNum : magNum, den };
+}
+
+function formatSignedRational(num, den, radix, maxDigits) {
+  if (num === 0n) {
+    return { result: '0', isTruncated: false };
   }
-  return res;
+  const isNegative = num < 0n;
+  const absNum = isNegative ? -num : num;
+  const intPart = absNum / den;
+  const fracPart = absNum % den;
+  const converted = convertRationalToBase(intPart, fracPart, den, radix, maxDigits);
+  return {
+    result: isNegative ? `-${converted.result}` : converted.result,
+    isTruncated: converted.isTruncated,
+  };
 }
 
 export function performArithmetic(rawA, rawB, base, operation) {
@@ -28,20 +70,25 @@ export function performArithmetic(rawA, rawB, base, operation) {
     return { valid: false, error: `Unsupported Number System: "${base}".` };
   }
 
-  const valA = validateIntegerForArithmetic(rawA, base, 'First number');
+  const valA = validateOperand(rawA, base, 'First number');
   if (!valA.valid) return valA;
 
-  const valB = validateIntegerForArithmetic(rawB, base, 'Second number');
+  const valB = validateOperand(rawB, base, 'Second number');
   if (!valB.valid) return valB;
 
   const aStr = valA.normalized;
   const bStr = valB.normalized;
-  const aBigInt = stringToBigInt(aStr, system.radix);
-  const bBigInt = stringToBigInt(bStr, system.radix);
+  const ratA = toRational(valA, system.radix);
+  const ratB = toRational(valB, system.radix);
+
+  const decimalA = formatSignedRational(ratA.num, ratA.den, 10, 32).result;
+  const decimalB = formatSignedRational(ratB.num, ratB.den, 10, 32).result;
 
   if (operation === 'add') {
-    const sum = aBigInt + bBigInt;
-    const result = bigIntToString(sum, system.radix);
+    const resNum = ratA.num * ratB.den + ratB.num * ratA.den;
+    const resDen = ratA.den * ratB.den;
+    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
@@ -49,19 +96,20 @@ export function performArithmetic(rawA, rawB, base, operation) {
       system,
       operandA: aStr,
       operandB: bStr,
-      decimalA: aBigInt.toString(),
-      decimalB: bBigInt.toString(),
-      decimalResult: sum.toString(),
-      result,
+      decimalA,
+      decimalB,
+      decimalResult,
+      result: formatted.result,
       remainder: null,
+      isTruncated: formatted.isTruncated,
     };
   }
 
   if (operation === 'sub') {
-    const diff = aBigInt - bBigInt;
-    const isNegative = diff < 0n;
-    const absResult = bigIntToString(isNegative ? -diff : diff, system.radix);
-    const result = isNegative ? `-${absResult}` : absResult;
+    const resNum = ratA.num * ratB.den - ratB.num * ratA.den;
+    const resDen = ratA.den * ratB.den;
+    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
@@ -69,17 +117,20 @@ export function performArithmetic(rawA, rawB, base, operation) {
       system,
       operandA: aStr,
       operandB: bStr,
-      decimalA: aBigInt.toString(),
-      decimalB: bBigInt.toString(),
-      decimalResult: diff.toString(),
-      result,
+      decimalA,
+      decimalB,
+      decimalResult,
+      result: formatted.result,
       remainder: null,
+      isTruncated: formatted.isTruncated,
     };
   }
 
   if (operation === 'mul') {
-    const product = aBigInt * bBigInt;
-    const result = bigIntToString(product, system.radix);
+    const resNum = ratA.num * ratB.num;
+    const resDen = ratA.den * ratB.den;
+    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
@@ -87,26 +138,52 @@ export function performArithmetic(rawA, rawB, base, operation) {
       system,
       operandA: aStr,
       operandB: bStr,
-      decimalA: aBigInt.toString(),
-      decimalB: bBigInt.toString(),
-      decimalResult: product.toString(),
-      result,
+      decimalA,
+      decimalB,
+      decimalResult,
+      result: formatted.result,
       remainder: null,
+      isTruncated: formatted.isTruncated,
     };
   }
 
   if (operation === 'div') {
-    if (bBigInt === 0n) {
+    if (ratB.num === 0n) {
       return {
         valid: false,
         error: 'Division by zero is not allowed. Enter a non-zero divisor.',
       };
     }
 
-    const quotient = aBigInt / bBigInt;
-    const remainderBigInt = aBigInt % bBigInt;
-    const result = bigIntToString(quotient, system.radix);
-    const remainder = bigIntToString(remainderBigInt, system.radix);
+    if (!valA.hasFraction && !valB.hasFraction) {
+      const quotient = ratA.num / ratB.num;
+      const remainderBigInt = ratA.num % ratB.num;
+      const result = formatSignedRational(quotient, 1n, system.radix, 0).result;
+      const remainder = formatSignedRational(remainderBigInt, 1n, system.radix, 0).result;
+
+      return {
+        valid: true,
+        operation,
+        operatorSymbol: '÷',
+        system,
+        operandA: aStr,
+        operandB: bStr,
+        decimalA,
+        decimalB,
+        decimalResult: quotient.toString(),
+        decimalRemainder: remainderBigInt.toString(),
+        result,
+        remainder,
+        isTruncated: false,
+      };
+    }
+
+    const rawNum = ratA.num * ratB.den;
+    const rawDen = ratA.den * ratB.num;
+    const resNum = rawDen < 0n ? -rawNum : rawNum;
+    const resDen = rawDen < 0n ? -rawDen : rawDen;
+    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
 
     return {
       valid: true,
@@ -115,12 +192,12 @@ export function performArithmetic(rawA, rawB, base, operation) {
       system,
       operandA: aStr,
       operandB: bStr,
-      decimalA: aBigInt.toString(),
-      decimalB: bBigInt.toString(),
-      decimalResult: quotient.toString(),
-      decimalRemainder: remainderBigInt.toString(),
-      result,
-      remainder,
+      decimalA,
+      decimalB,
+      decimalResult,
+      result: formatted.result,
+      remainder: null,
+      isTruncated: formatted.isTruncated,
     };
   }
 

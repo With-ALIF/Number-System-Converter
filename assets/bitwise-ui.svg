@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1200" height="760" fill="#F8FAFC" />
+
+  <!-- Header -->
+  <rect width="1200" height="58" fill="#FFFFFF" />
+  <line x1="0" y1="58" x2="1200" y2="58" stroke="#E2E8F0" stroke-width="1" />
+  <g transform="translate(32, 12)">
+    <rect x="1" y="1" width="32" height="32" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+    <path d="M9.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M22.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M9.5 9.5L22.5 22.5" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+    <text x="44" y="16" font-size="16" font-weight="700" fill="#0F172A">Numora</text>
+    <text x="44" y="30" font-size="11" font-weight="500" fill="#64748B">Number System Suite</text>
+  </g>
+  <g transform="translate(780, 11)">
+    <rect width="388" height="36" rx="10" fill="#F1F5F9" />
+    <text x="50" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Converter</text>
+    <text x="145" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Arithmetic</text>
+    <rect x="192" y="4" width="86" height="28" rx="7" fill="#FFFFFF" />
+    <text x="235" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#0369A1">Bitwise</text>
+    <text x="330" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Complements</text>
+  </g>
+
+  <!-- Hero -->
+  <g transform="translate(600, 84)" text-anchor="middle">
+    <rect x="-105" y="-14" width="210" height="22" rx="11" fill="#E0F2FE" />
+    <text x="0" y="1" font-size="11" font-weight="600" fill="#0369A1">Arbitrary-Precision BigInt Engine</text>
+    <text x="0" y="28" font-size="24" font-weight="700" fill="#0F172A">Binary Bitwise Operations</text>
+    <text x="0" y="48" font-size="13" fill="#475569">Perform AND, OR, XOR, NOT, Left Shift, and Right Shift on binary numbers with bit-by-bit derivations.</text>
+  </g>
+
+  <!-- Left Panel -->
+  <g transform="translate(32, 152)">
+    <rect width="510" height="330" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="20" y="32" font-size="13" font-weight="600" fill="#0F172A">Bitwise Operation</text>
+
+    <rect x="20" y="42" width="230" height="38" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+    <rect x="30" y="49" width="24" height="24" rx="6" fill="#0284C7" />
+    <text x="42" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">&amp;</text>
+    <text x="64" y="66" font-size="13" font-weight="600" fill="#0369A1">AND</text>
+
+    <rect x="260" y="42" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="304" y="66" font-size="13" font-weight="600" fill="#475569">|  OR</text>
+
+    <rect x="20" y="88" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="64" y="112" font-size="13" font-weight="600" fill="#475569">^  XOR</text>
+
+    <rect x="260" y="88" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="304" y="112" font-size="13" font-weight="600" fill="#475569">~  NOT</text>
+
+    <rect x="20" y="134" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="64" y="158" font-size="13" font-weight="600" fill="#475569">&lt;&lt;  Left Shift</text>
+
+    <rect x="260" y="134" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="304" y="158" font-size="13" font-weight="600" fill="#475569">&gt;&gt;  Right Shift</text>
+
+    <text x="20" y="198" font-size="12" font-weight="600" fill="#0F172A">First Binary Number</text>
+    <rect x="20" y="206" width="230" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="34" y="233" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">101.1</text>
+
+    <text x="260" y="198" font-size="12" font-weight="600" fill="#0F172A">Second Binary Number</text>
+    <rect x="260" y="206" width="230" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="274" y="233" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">11.01</text>
+
+    <rect x="20" y="268" width="368" height="42" rx="10" fill="#0284C7" />
+    <text x="204" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Calculate</text>
+    <rect x="398" y="268" width="92" height="42" rx="10" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="444" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">Clear</text>
+
+    <!-- Result Card -->
+    <g transform="translate(0, 344)">
+      <rect width="510" height="222" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+      <rect x="20" y="16" width="110" height="24" rx="12" fill="#E0F2FE" />
+      <text x="75" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">Bitwise AND</text>
+      <rect x="382" y="14" width="108" height="28" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+      <text x="436" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
+
+      <rect x="20" y="52" width="470" height="78" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+      <text x="34" y="76" font-size="14" fill="#64748B" font-family="ui-monospace, Menlo, monospace">101.1₂ &amp; 11.01₂ =</text>
+      <text x="34" y="114" font-size="28" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">001.00</text>
+      <text x="148" y="118" font-size="15" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">2</text>
+
+      <rect x="20" y="144" width="228" height="58" rx="8" fill="#F1F5F9" />
+      <text x="32" y="164" font-size="10" font-weight="600" fill="#64748B">DECIMAL EQUIVALENT</text>
+      <text x="32" y="186" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">5.5 &amp; 3.25 = 1</text>
+
+      <rect x="262" y="144" width="228" height="58" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+      <text x="274" y="164" font-size="10" font-weight="600" fill="#0369A1">RESULT (BINARY)</text>
+      <text x="274" y="186" font-size="13" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">001.00</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: Bitwise Step Table -->
+  <g transform="translate(564, 152)">
+    <rect width="604" height="566" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="24" y="34" font-size="18" font-weight="700" fill="#0F172A">AND Calculation Steps</text>
+    <text x="24" y="56" font-size="13" fill="#475569">Method: <tspan font-weight="700" fill="#0F172A">Bitwise AND (5-bit)</tspan></text>
+    <rect x="372" y="18" width="208" height="28" rx="8" fill="#F1F5F9" />
+    <text x="476" y="36" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">101.10₂ &amp; 011.01₂ = 001.00₂</text>
+
+    <rect x="24" y="76" width="556" height="440" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="40" y="104" font-size="15" font-weight="600" fill="#0F172A">Step 1: Align Operands and Apply AND Bit by Bit</text>
+    <text x="40" y="126" font-size="13" fill="#475569">Align both operands at the radix point (3 integer bits, 2 fractional bits).</text>
+
+    <line x1="40" y1="158" x2="564" y2="158" stroke="#E2E8F0" />
+    <text x="48" y="150" font-size="11" font-weight="600" fill="#64748B">BIT POSITION</text>
+    <text x="190" y="150" font-size="11" font-weight="600" fill="#64748B">A BIT</text>
+    <text x="275" y="150" font-size="11" font-weight="600" fill="#64748B">B BIT</text>
+    <text x="360" y="150" font-size="11" font-weight="600" fill="#64748B">RESULT</text>
+    <text x="455" y="150" font-size="11" font-weight="600" fill="#64748B">RULE</text>
+
+    <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#0F172A">
+      <text x="48" y="186">Bit 2</text><text x="198" y="186">1</text><text x="283" y="186">0</text><text x="372" y="186" font-weight="700" fill="#0369A1">0</text><text x="455" y="186">1 &amp; 0 = 0</text>
+      <line x1="40" y1="200" x2="564" y2="200" stroke="#E2E8F0" />
+      <text x="48" y="226">Bit 1</text><text x="198" y="226">0</text><text x="283" y="226">1</text><text x="372" y="226" font-weight="700" fill="#0369A1">0</text><text x="455" y="226">0 &amp; 1 = 0</text>
+      <line x1="40" y1="240" x2="564" y2="240" stroke="#E2E8F0" />
+      <text x="48" y="266">Bit 0</text><text x="198" y="266">1</text><text x="283" y="266">1</text><text x="372" y="266" font-weight="700" fill="#0369A1">1</text><text x="455" y="266">1 &amp; 1 = 1</text>
+      <line x1="40" y1="280" x2="564" y2="280" stroke="#E2E8F0" />
+      <text x="48" y="306">Bit -1</text><text x="198" y="306">1</text><text x="283" y="306">0</text><text x="372" y="306" font-weight="700" fill="#0369A1">0</text><text x="455" y="306">1 &amp; 0 = 0</text>
+      <line x1="40" y1="320" x2="564" y2="320" stroke="#E2E8F0" />
+      <text x="48" y="346">Bit -2</text><text x="198" y="346">0</text><text x="283" y="346">1</text><text x="372" y="346" font-weight="700" fill="#0369A1">0</text><text x="455" y="346">0 &amp; 1 = 0</text>
+    </g>
+
+    <rect x="40" y="454" width="524" height="44" rx="8" fill="#F1F5F9" />
+    <text x="56" y="481" font-size="13" font-weight="600" fill="#475569">AND Result</text>
+    <text x="548" y="481" text-anchor="end" font-size="15" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">001.00₂</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect y="730" width="1200" height="30" fill="#FFFFFF" />
+  <line x1="0" y1="730" x2="1200" y2="730" stroke="#E2E8F0" />
+  <text x="600" y="749" text-anchor="middle" font-size="11" fill="#64748B">© 2026 Numora. All rights reserved. · Developed with ❤️ by Alif</text>
+</svg>

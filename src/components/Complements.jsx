@@ -82,7 +82,7 @@ export default function Complements() {
                 className={`number-input mono ${outcome && !outcome.valid ? 'has-error' : ''}`}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder={`Enter ${system.name.toLowerCase()} digits`}
+                placeholder={`Enter ${system.name.toLowerCase()} number (supports - and .)`}
                 autoComplete="off"
                 spellCheck="false"
               />
@@ -192,7 +192,7 @@ export default function Complements() {
                   {outcome.steps.digitSteps.map((step) => (
                     <div
                       className="mapping-chip"
-                      key={step.position}
+                      key={step.key}
                       title={step.explanation}
                     >
                       <code className="mapping-from">{step.original}</code>
@@ -203,7 +203,7 @@ export default function Complements() {
                 </div>
                 <ul className="comp-step-notes">
                   {outcome.steps.digitSteps.map((step) => (
-                    <li key={step.position}>{step.explanation}</li>
+                    <li key={step.key}>{step.explanation}</li>
                   ))}
                 </ul>
               </div>

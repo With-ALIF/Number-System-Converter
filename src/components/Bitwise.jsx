@@ -21,9 +21,20 @@ export default function Bitwise() {
   const isNot = operation === 'not';
   const isShift = operation === 'shl' || operation === 'shr';
 
-  const validateLiveField = (raw, label, base) => {
-    if (raw.trim().length === 0) return '';
-    const check = validateInput(raw, base);
+  const validateLiveField = (raw, label, base, requireInteger = false) => {
+    const trimmed = raw.trim();
+    if (trimmed.length === 0) return '';
+    if (!requireInteger) {
+      const isNeg = trimmed.startsWith('-');
+      const unsigned = isNeg ? trimmed.slice(1).trim() : trimmed;
+      if (isNeg && unsigned.length === 0) {
+        return `${label}: Please enter binary digits after the "-" sign.`;
+      }
+      const check = validateInput(unsigned, base);
+      if (!check.valid) return `${label}: ${check.error}`;
+      return '';
+    }
+    const check = validateInput(trimmed, base);
     if (!check.valid) return `${label}: ${check.error}`;
     if (check.hasFraction) {
       return `${label}: Please enter a whole integer.`;
@@ -40,7 +51,8 @@ export default function Bitwise() {
       : validateLiveField(
           nextB,
           nextIsShift ? 'Shift amount' : 'Second number',
-          nextIsShift ? 'decimal' : 'binary'
+          nextIsShift ? 'decimal' : 'binary',
+          nextIsShift
         );
     setError(errA || errB);
   };
@@ -139,7 +151,7 @@ export default function Bitwise() {
                     setNumA(nextVal);
                     validateBitwiseLive(nextVal, numB, operation);
                   }}
-                  placeholder="e.g. 1011"
+                  placeholder="e.g. 1011 or 101.11"
                   autoComplete="off"
                   spellCheck="false"
                 />
@@ -205,7 +217,7 @@ export default function Bitwise() {
                       setNumB(nextVal);
                       validateBitwiseLive(numA, nextVal, operation);
                     }}
-                    placeholder="e.g. 1100"
+                    placeholder="e.g. 1100 or 11.01"
                     autoComplete="off"
                     spellCheck="false"
                   />

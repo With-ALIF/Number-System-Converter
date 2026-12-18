@@ -20,12 +20,15 @@ export default function Arithmetic() {
   const system = NUMBER_SYSTEMS[base];
 
   const validateLiveField = (raw, label, activeBase) => {
-    if (raw.trim().length === 0) return '';
-    const check = validateInput(raw, activeBase);
-    if (!check.valid) return `${label}: ${check.error}`;
-    if (check.hasFraction) {
-      return `${label}: Please enter a whole integer for arithmetic operations.`;
+    const trimmed = raw.trim();
+    if (trimmed.length === 0) return '';
+    const isNeg = trimmed.startsWith('-');
+    const unsigned = isNeg ? trimmed.slice(1).trim() : trimmed;
+    if (isNeg && unsigned.length === 0) {
+      return `${label}: Please enter digits after the "-" sign.`;
     }
+    const check = validateInput(unsigned, activeBase);
+    if (!check.valid) return `${label}: ${check.error}`;
     return '';
   };
 
@@ -138,7 +141,7 @@ export default function Arithmetic() {
                     setNumA(nextVal);
                     validateBothLive(nextVal, numB, base);
                   }}
-                  placeholder={system.placeholder.split(' or ')[0]}
+                  placeholder={system.placeholder}
                   autoComplete="off"
                   spellCheck="false"
                 />
@@ -158,7 +161,7 @@ export default function Arithmetic() {
                     setNumB(nextVal);
                     validateBothLive(numA, nextVal, base);
                   }}
-                  placeholder={system.placeholder.split(' or ')[0]}
+                  placeholder={system.placeholder}
                   autoComplete="off"
                   spellCheck="false"
                 />
@@ -233,6 +236,11 @@ export default function Arithmetic() {
                 <p className="truncation-note">
                   Quotient: <code>{outcome.result}</code> · Remainder:{' '}
                   <code>{outcome.remainder}</code>
+                </p>
+              )}
+              {outcome.isTruncated && (
+                <p className="truncation-note">
+                  Non-terminating fraction — displayed to 16 fractional digits.
                 </p>
               )}
             </div>

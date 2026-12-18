@@ -8,10 +8,10 @@ export function charToBigInt(ch) {
   if (code >= 48 && code <= 57) {
     return BigInt(code - 48);
   }
-  if (code >= 65 && code <= 70) {
+  if (code >= 65 && code <= 90) {
     return BigInt(code - 55);
   }
-  if (code >= 97 && code <= 102) {
+  if (code >= 97 && code <= 122) {
     return BigInt(code - 87);
   }
   throw new Error(`Invalid digit character: "${ch}"`);

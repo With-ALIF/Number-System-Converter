@@ -127,7 +127,7 @@ export default function Converter({
               className={`mode-tab ${mode === 'custom' ? 'is-active' : ''}`}
               onClick={() => handleModeChange('custom')}
             >
-              Custom Base (2–10)
+              Custom Base (2–10, 32, 36)
             </button>
           </div>
 

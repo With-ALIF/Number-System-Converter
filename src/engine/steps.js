@@ -348,10 +348,20 @@ export function generateConversionSteps(conversion, options = {}) {
   const sourceSystem = NUMBER_SYSTEMS[sourceBase];
   const targetSystem = NUMBER_SYSTEMS[targetBase];
 
+  if (sourceBase === targetBase) {
+    return {
+      methodName: 'Identity (Same Base)',
+      summary: `${normalizedInput}${sourceSystem.radixSubscript} = ${result}${targetSystem.radixSubscript}`,
+      sections: [],
+    };
+  }
+
   const useTwoStepCustom =
-    options.mode === 'custom' ||
-    !STANDARD_BASES.has(sourceBase) ||
-    !STANDARD_BASES.has(targetBase);
+    (options.mode === 'custom' ||
+      !STANDARD_BASES.has(sourceBase) ||
+      !STANDARD_BASES.has(targetBase)) &&
+    sourceBase !== 'decimal' &&
+    targetBase !== 'decimal';
 
   if (useTwoStepCustom) {
     const decParts = decimalString.split('.');
@@ -391,14 +401,6 @@ export function generateConversionSteps(conversion, options = {}) {
       methodName: 'Two-Step Base Conversion (Source → Decimal → Target)',
       summary: `${normalizedInput}${sourceSystem.radixSubscript} → ${decimalString}₁₀ → ${result}${targetSystem.radixSubscript}`,
       sections,
-    };
-  }
-
-  if (sourceBase === targetBase) {
-    return {
-      methodName: 'Identity (Same Base)',
-      summary: `${normalizedInput}${sourceSystem.radixSubscript} = ${result}${targetSystem.radixSubscript}`,
-      sections: [],
     };
   }
 
