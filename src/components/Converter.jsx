@@ -5,6 +5,7 @@ import {
   CUSTOM_BASE_LIST,
   NUMBER_SYSTEMS,
   NUMBER_SYSTEM_LIST,
+  validateInput,
 } from '../engine/validator.js';
 import NumberSystemSelector from './NumberSystemSelector.jsx';
 import ResultCard from './ResultCard.jsx';
@@ -29,6 +30,15 @@ export default function Converter({
   const activeSystems =
     mode === 'custom' ? CUSTOM_BASE_LIST : NUMBER_SYSTEM_LIST;
   const sourceSystem = NUMBER_SYSTEMS[sourceBase];
+
+  const validateLive = (raw, base) => {
+    if (raw.trim().length === 0) {
+      setError('');
+      return;
+    }
+    const check = validateInput(raw, base);
+    setError(check.valid ? '' : check.error);
+  };
 
   const runConversion = (rawInput, fromBase, toBase, activeMode = mode) => {
     const outcome = convertNumber(rawInput, fromBase, toBase);
@@ -134,8 +144,9 @@ export default function Converter({
                 className={`number-input mono ${error ? 'has-error' : ''}`}
                 value={inputValue}
                 onChange={(e) => {
-                  setInputValue(e.target.value);
-                  if (error) setError('');
+                  const nextVal = e.target.value;
+                  setInputValue(nextVal);
+                  validateLive(nextVal, sourceBase);
                 }}
                 placeholder={sourceSystem.placeholder}
                 autoComplete="off"
@@ -158,7 +169,7 @@ export default function Converter({
                 systems={activeSystems}
                 onChange={(val) => {
                   setSourceBase(val);
-                  setError('');
+                  validateLive(inputValue, val);
                 }}
               />
 

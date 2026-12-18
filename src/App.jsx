@@ -3,6 +3,7 @@ import Header from './components/Header.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import Converter from './components/Converter.jsx';
 import Arithmetic from './components/Arithmetic.jsx';
+import Bitwise from './components/Bitwise.jsx';
 import Complements from './components/Complements.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -22,6 +23,8 @@ export default function App() {
         <div className="container workspace-grid">
           {activePage === 'arithmetic' ? (
             <Arithmetic />
+          ) : activePage === 'bitwise' ? (
+            <Bitwise />
           ) : activePage === 'complements' ? (
             <Complements />
           ) : (

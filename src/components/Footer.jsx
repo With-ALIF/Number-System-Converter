@@ -42,6 +42,13 @@ export default function Footer({ onChangePage }) {
             <button
               type="button"
               className="footer-link-btn"
+              onClick={() => navigateTo('bitwise')}
+            >
+              Bitwise
+            </button>
+            <button
+              type="button"
+              className="footer-link-btn"
               onClick={() => navigateTo('complements')}
             >
               Complement
@@ -53,7 +60,7 @@ export default function Footer({ onChangePage }) {
           <p className="footer-copy">© {year} Numora. All rights reserved</p>
           <p className="footer-credit">
             Developed with <span aria-label="love">Alif</span>
-A          </p>
+        </p>
         </div>
       </div>
     </footer>

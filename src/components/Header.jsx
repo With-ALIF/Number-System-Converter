@@ -42,6 +42,13 @@ export default function Header({ activePage, onChangePage }) {
           </button>
           <button
             type="button"
+            className={`page-tab ${activePage === 'bitwise' ? 'is-active' : ''}`}
+            onClick={() => onChangePage('bitwise')}
+          >
+            Bitwise
+          </button>
+          <button
+            type="button"
             className={`page-tab ${activePage === 'complements' ? 'is-active' : ''}`}
             onClick={() => onChangePage('complements')}
           >

@@ -6,6 +6,9 @@ dist/
 dist-ssr/
 *.local
 
+# Tests
+tests/
+
 # Lock files
 package-lock.json
 yarn.lock

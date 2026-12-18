@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { ARITHMETIC_OPERATIONS, performArithmetic } from '../engine/arithmetic.js';
-import { NUMBER_SYSTEMS, NUMBER_SYSTEM_LIST } from '../engine/validator.js';
+import {
+  NUMBER_SYSTEMS,
+  NUMBER_SYSTEM_LIST,
+  validateInput,
+} from '../engine/validator.js';
 import NumberSystemSelector from './NumberSystemSelector.jsx';
 import { CheckIcon, CopyIcon } from './Icons.jsx';
 
@@ -14,6 +18,23 @@ export default function Arithmetic() {
   const [copied, setCopied] = useState(false);
 
   const system = NUMBER_SYSTEMS[base];
+
+  const validateLiveField = (raw, label, activeBase) => {
+    if (raw.trim().length === 0) return '';
+    const check = validateInput(raw, activeBase);
+    if (!check.valid) return `${label}: ${check.error}`;
+    if (check.hasFraction) {
+      return `${label}: Please enter a whole integer for arithmetic operations.`;
+    }
+    return '';
+  };
+
+  const validateBothLive = (nextA, nextB, activeBase) => {
+    const err =
+      validateLiveField(nextA, 'First number', activeBase) ||
+      validateLiveField(nextB, 'Second number', activeBase);
+    setError(err);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -74,8 +95,8 @@ export default function Arithmetic() {
                 systems={NUMBER_SYSTEM_LIST}
                 onChange={(val) => {
                   setBase(val);
-                  setError('');
                   setOutcome(null);
+                  validateBothLive(numA, numB, val);
                 }}
               />
             </div>
@@ -113,8 +134,9 @@ export default function Arithmetic() {
                   className={`number-input mono ${error ? 'has-error' : ''}`}
                   value={numA}
                   onChange={(e) => {
-                    setNumA(e.target.value);
-                    if (error) setError('');
+                    const nextVal = e.target.value;
+                    setNumA(nextVal);
+                    validateBothLive(nextVal, numB, base);
                   }}
                   placeholder={system.placeholder.split(' or ')[0]}
                   autoComplete="off"
@@ -132,8 +154,9 @@ export default function Arithmetic() {
                   className={`number-input mono ${error ? 'has-error' : ''}`}
                   value={numB}
                   onChange={(e) => {
-                    setNumB(e.target.value);
-                    if (error) setError('');
+                    const nextVal = e.target.value;
+                    setNumB(nextVal);
+                    validateBothLive(numA, nextVal, base);
                   }}
                   placeholder={system.placeholder.split(' or ')[0]}
                   autoComplete="off"

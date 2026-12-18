@@ -2,6 +2,7 @@ export default function HeroSection({ activePage }) {
   const titleMap = {
     converter: 'Number System Converter',
     arithmetic: 'Number System Arithmetic',
+    bitwise: 'Bitwise Operations',
     complements: 'Number System Complements',
   };
 
@@ -11,7 +12,13 @@ export default function HeroSection({ activePage }) {
         <div className="hero-badge">Arbitrary-Precision BigInt Engine</div>
         <h1 className="hero-title">{titleMap[activePage] || titleMap.converter}</h1>
         <p className="hero-subtitle">
-          {activePage === 'arithmetic' ? (
+          {activePage === 'bitwise' ? (
+            <>
+              Binary AND, OR, XOR, NOT, and Shifts, plus binary Addition,
+              Subtraction, Multiplication, and Division with step-by-step
+              working.
+            </>
+          ) : activePage === 'arithmetic' ? (
             <>
               Perform exact Addition, Subtraction, Multiplication, and Division
               in Binary, Octal, Decimal, and Hexadecimal using{' '}
