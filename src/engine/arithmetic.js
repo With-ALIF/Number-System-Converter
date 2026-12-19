@@ -1,6 +1,5 @@
 import {
   MAX_FRACTION_DIGITS,
-  bigIntToString,
   convertRationalToBase,
   stringToBigInt,
 } from './converter.js';
@@ -64,22 +63,34 @@ function formatSignedRational(num, den, radix, maxDigits) {
   };
 }
 
-export function performArithmetic(rawA, rawB, base, operation) {
-  const system = NUMBER_SYSTEMS[base];
-  if (!system) {
-    return { valid: false, error: `Unsupported Number System: "${base}".` };
+export function performArithmetic(rawA, rawB, baseOrConfig, operation) {
+  const baseA =
+    typeof baseOrConfig === 'string' ? baseOrConfig : baseOrConfig?.baseA;
+  const baseB =
+    typeof baseOrConfig === 'string' ? baseOrConfig : baseOrConfig?.baseB;
+  const targetBase =
+    typeof baseOrConfig === 'string'
+      ? baseOrConfig
+      : baseOrConfig?.targetBase || baseA;
+
+  const systemA = NUMBER_SYSTEMS[baseA];
+  const systemB = NUMBER_SYSTEMS[baseB];
+  const targetSystem = NUMBER_SYSTEMS[targetBase];
+
+  if (!systemA || !systemB || !targetSystem) {
+    return { valid: false, error: 'Unsupported Number System selected.' };
   }
 
-  const valA = validateOperand(rawA, base, 'First number');
+  const valA = validateOperand(rawA, baseA, 'First number');
   if (!valA.valid) return valA;
 
-  const valB = validateOperand(rawB, base, 'Second number');
+  const valB = validateOperand(rawB, baseB, 'Second number');
   if (!valB.valid) return valB;
 
   const aStr = valA.normalized;
   const bStr = valB.normalized;
-  const ratA = toRational(valA, system.radix);
-  const ratB = toRational(valB, system.radix);
+  const ratA = toRational(valA, systemA.radix);
+  const ratB = toRational(valB, systemB.radix);
 
   const decimalA = formatSignedRational(ratA.num, ratA.den, 10, 32).result;
   const decimalB = formatSignedRational(ratB.num, ratB.den, 10, 32).result;
@@ -87,13 +98,20 @@ export function performArithmetic(rawA, rawB, base, operation) {
   if (operation === 'add') {
     const resNum = ratA.num * ratB.den + ratB.num * ratA.den;
     const resDen = ratA.den * ratB.den;
-    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const formatted = formatSignedRational(
+      resNum,
+      resDen,
+      targetSystem.radix,
+      MAX_FRACTION_DIGITS
+    );
     const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
       operatorSymbol: '+',
-      system,
+      system: targetSystem,
+      systemA,
+      systemB,
       operandA: aStr,
       operandB: bStr,
       decimalA,
@@ -108,13 +126,20 @@ export function performArithmetic(rawA, rawB, base, operation) {
   if (operation === 'sub') {
     const resNum = ratA.num * ratB.den - ratB.num * ratA.den;
     const resDen = ratA.den * ratB.den;
-    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const formatted = formatSignedRational(
+      resNum,
+      resDen,
+      targetSystem.radix,
+      MAX_FRACTION_DIGITS
+    );
     const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
       operatorSymbol: '−',
-      system,
+      system: targetSystem,
+      systemA,
+      systemB,
       operandA: aStr,
       operandB: bStr,
       decimalA,
@@ -129,13 +154,20 @@ export function performArithmetic(rawA, rawB, base, operation) {
   if (operation === 'mul') {
     const resNum = ratA.num * ratB.num;
     const resDen = ratA.den * ratB.den;
-    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const formatted = formatSignedRational(
+      resNum,
+      resDen,
+      targetSystem.radix,
+      MAX_FRACTION_DIGITS
+    );
     const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
     return {
       valid: true,
       operation,
       operatorSymbol: '×',
-      system,
+      system: targetSystem,
+      systemA,
+      systemB,
       operandA: aStr,
       operandB: bStr,
       decimalA,
@@ -158,14 +190,26 @@ export function performArithmetic(rawA, rawB, base, operation) {
     if (!valA.hasFraction && !valB.hasFraction) {
       const quotient = ratA.num / ratB.num;
       const remainderBigInt = ratA.num % ratB.num;
-      const result = formatSignedRational(quotient, 1n, system.radix, 0).result;
-      const remainder = formatSignedRational(remainderBigInt, 1n, system.radix, 0).result;
+      const result = formatSignedRational(
+        quotient,
+        1n,
+        targetSystem.radix,
+        0
+      ).result;
+      const remainder = formatSignedRational(
+        remainderBigInt,
+        1n,
+        targetSystem.radix,
+        0
+      ).result;
 
       return {
         valid: true,
         operation,
         operatorSymbol: '÷',
-        system,
+        system: targetSystem,
+        systemA,
+        systemB,
         operandA: aStr,
         operandB: bStr,
         decimalA,
@@ -182,14 +226,21 @@ export function performArithmetic(rawA, rawB, base, operation) {
     const rawDen = ratA.den * ratB.num;
     const resNum = rawDen < 0n ? -rawNum : rawNum;
     const resDen = rawDen < 0n ? -rawDen : rawDen;
-    const formatted = formatSignedRational(resNum, resDen, system.radix, MAX_FRACTION_DIGITS);
+    const formatted = formatSignedRational(
+      resNum,
+      resDen,
+      targetSystem.radix,
+      MAX_FRACTION_DIGITS
+    );
     const decimalResult = formatSignedRational(resNum, resDen, 10, 32).result;
 
     return {
       valid: true,
       operation,
       operatorSymbol: '÷',
-      system,
+      system: targetSystem,
+      systemA,
+      systemB,
       operandA: aStr,
       operandB: bStr,
       decimalA,

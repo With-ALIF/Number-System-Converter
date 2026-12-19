@@ -9,7 +9,9 @@ import NumberSystemSelector from './NumberSystemSelector.jsx';
 import { CheckIcon, CopyIcon } from './Icons.jsx';
 
 export default function Arithmetic() {
-  const [base, setBase] = useState('binary');
+  const [baseA, setBaseA] = useState('octal');
+  const [baseB, setBaseB] = useState('hexadecimal');
+  const [targetBase, setTargetBase] = useState('decimal');
   const [operation, setOperation] = useState('add');
   const [numA, setNumA] = useState('');
   const [numB, setNumB] = useState('');
@@ -17,7 +19,8 @@ export default function Arithmetic() {
   const [outcome, setOutcome] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const system = NUMBER_SYSTEMS[base];
+  const systemA = NUMBER_SYSTEMS[baseA];
+  const systemB = NUMBER_SYSTEMS[baseB];
 
   const validateLiveField = (raw, label, activeBase) => {
     const trimmed = raw.trim();
@@ -32,16 +35,21 @@ export default function Arithmetic() {
     return '';
   };
 
-  const validateBothLive = (nextA, nextB, activeBase) => {
+  const validateBothLive = (nextA, nextB, nextBaseA, nextBaseB) => {
     const err =
-      validateLiveField(nextA, 'First number', activeBase) ||
-      validateLiveField(nextB, 'Second number', activeBase);
+      validateLiveField(nextA, 'First number', nextBaseA) ||
+      validateLiveField(nextB, 'Second number', nextBaseB);
     setError(err);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const res = performArithmetic(numA, numB, base, operation);
+    const res = performArithmetic(
+      numA,
+      numB,
+      { baseA, baseB, targetBase },
+      operation
+    );
     if (!res.valid) {
       setError(res.error);
       setOutcome(null);
@@ -91,22 +99,12 @@ export default function Arithmetic() {
         >
           <form onSubmit={handleSubmit} noValidate>
             <div className="input-group">
-              <NumberSystemSelector
-                id="arith-base"
-                label="Number System"
-                value={base}
-                systems={NUMBER_SYSTEM_LIST}
-                onChange={(val) => {
-                  setBase(val);
-                  setOutcome(null);
-                  validateBothLive(numA, numB, val);
-                }}
-              />
-            </div>
-
-            <div className="input-group">
               <span className="field-label">Operation</span>
-              <div className="op-grid" role="radiogroup" aria-label="Arithmetic operation">
+              <div
+                className="op-grid"
+                role="radiogroup"
+                aria-label="Arithmetic operation"
+              >
                 {ARITHMETIC_OPERATIONS.map((op) => (
                   <button
                     key={op.id}
@@ -128,48 +126,85 @@ export default function Arithmetic() {
 
             <div className="arith-inputs-row">
               <div className="input-group">
-                <label htmlFor="arith-num-a" className="field-label">
-                  First Number ({system.name})
-                </label>
+                <NumberSystemSelector
+                  id="arith-base-a"
+                  label="First Number Base"
+                  value={baseA}
+                  systems={NUMBER_SYSTEM_LIST}
+                  onChange={(val) => {
+                    setBaseA(val);
+                    setOutcome(null);
+                    validateBothLive(numA, numB, val, baseB);
+                  }}
+                />
                 <input
                   id="arith-num-a"
                   type="text"
                   className={`number-input mono ${error ? 'has-error' : ''}`}
+                  style={{ marginTop: '0.45rem' }}
                   value={numA}
                   onChange={(e) => {
                     const nextVal = e.target.value;
                     setNumA(nextVal);
-                    validateBothLive(nextVal, numB, base);
+                    validateBothLive(nextVal, numB, baseA, baseB);
                   }}
-                  placeholder={system.placeholder}
+                  placeholder={systemA.placeholder}
                   autoComplete="off"
                   spellCheck="false"
+                  aria-label={`First Number (${systemA.name})`}
                 />
               </div>
 
               <div className="input-group">
-                <label htmlFor="arith-num-b" className="field-label">
-                  Second Number ({system.name})
-                </label>
+                <NumberSystemSelector
+                  id="arith-base-b"
+                  label="Second Number Base"
+                  value={baseB}
+                  systems={NUMBER_SYSTEM_LIST}
+                  onChange={(val) => {
+                    setBaseB(val);
+                    setOutcome(null);
+                    validateBothLive(numA, numB, baseA, val);
+                  }}
+                />
                 <input
                   id="arith-num-b"
                   type="text"
                   className={`number-input mono ${error ? 'has-error' : ''}`}
+                  style={{ marginTop: '0.45rem' }}
                   value={numB}
                   onChange={(e) => {
                     const nextVal = e.target.value;
                     setNumB(nextVal);
-                    validateBothLive(numA, nextVal, base);
+                    validateBothLive(numA, nextVal, baseA, baseB);
                   }}
-                  placeholder={system.placeholder}
+                  placeholder={systemB.placeholder}
                   autoComplete="off"
                   spellCheck="false"
+                  aria-label={`Second Number (${systemB.name})`}
                 />
               </div>
             </div>
 
+            <div className="input-group">
+              <NumberSystemSelector
+                id="arith-target-base"
+                label="Result Base"
+                value={targetBase}
+                systems={NUMBER_SYSTEM_LIST}
+                onChange={(val) => {
+                  setTargetBase(val);
+                  setOutcome(null);
+                }}
+              />
+            </div>
+
             {error && (
-              <p className="error-message" role="alert" style={{ marginBottom: '0.9rem' }}>
+              <p
+                className="error-message"
+                role="alert"
+                style={{ marginBottom: '0.9rem' }}
+              >
                 {error}
               </p>
             )}
@@ -196,8 +231,8 @@ export default function Arithmetic() {
             <div className="empty-state">
               <p className="empty-title">Ready to calculate</p>
               <p className="empty-subtitle">
-                Enter two numbers, choose an operation, and click{' '}
-                <strong>Calculate</strong> to see the result.
+                Enter two numbers in any base, choose an operation and result
+                base, and click <strong>Calculate</strong>.
               </p>
             </div>
           </section>
@@ -205,8 +240,12 @@ export default function Arithmetic() {
           <section className="card result-card" aria-live="polite">
             <div className="result-header">
               <div className="result-route">
+                <span className="base-pill">
+                  {outcome.systemA.shortName} {outcome.operatorSymbol}{' '}
+                  {outcome.systemB.shortName}
+                </span>
                 <span className="base-pill base-pill-target">
-                  {outcome.system.name} (Base {outcome.system.radix})
+                  Result: {outcome.system.name} (Base {outcome.system.radix})
                 </span>
               </div>
               <button
@@ -222,10 +261,9 @@ export default function Arithmetic() {
             <div className="result-main">
               <div className="result-expression">
                 <span className="expr-source">
-                  {outcome.operandA}
-                  <sub>{outcome.system.radix}</sub> {outcome.operatorSymbol}{' '}
-                  {outcome.operandB}
-                  <sub>{outcome.system.radix}</sub> =
+                  ({outcome.operandA})<sub>{outcome.systemA.radix}</sub>{' '}
+                  {outcome.operatorSymbol} ({outcome.operandB})
+                  <sub>{outcome.systemB.radix}</sub> =
                 </span>
               </div>
               <div className="result-value-wrap">

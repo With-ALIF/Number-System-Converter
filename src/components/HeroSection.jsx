@@ -26,9 +26,9 @@ export default function HeroSection({ activePage }) {
             </>
           ) : activePage === 'complements' ? (
             <>
-              1&apos;s, 2&apos;s, 7&apos;s, 8&apos;s, 9&apos;s, and 10&apos;s
-              Complement calculator with live results and step-by-step
-              explanations.
+              1&apos;s, 2&apos;s, 7&apos;s, 8&apos;s, 9&apos;s, 10&apos;s,
+              15&apos;s, and 16&apos;s Complement calculator with live results
+              and step-by-step explanations.
             </>
           ) : (
             <>

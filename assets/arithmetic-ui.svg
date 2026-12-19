@@ -29,68 +29,79 @@
     <text x="0" y="48" font-size="13" fill="#475569">Perform exact Addition, Subtraction, Multiplication, and Division in Binary, Octal, Decimal, and Hexadecimal using BigInt arithmetic.</text>
   </g>
 
-  <!-- Left Panel: Calculator Form -->
-  <g transform="translate(32, 160)">
-    <rect width="554" height="388" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
-    <text x="22" y="34" font-size="13" font-weight="600" fill="#0F172A">Number System</text>
-    <rect x="22" y="44" width="510" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
-    <text x="38" y="70" font-size="14" font-weight="500" fill="#0F172A">Binary (Base 2)</text>
+  <!-- Left Panel: Mixed-Base Calculator Form -->
+  <g transform="translate(32, 152)">
+    <rect width="554" height="456" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
 
-    <text x="22" y="112" font-size="13" font-weight="600" fill="#0F172A">Operation</text>
-    <rect x="22" y="122" width="250" height="42" rx="8" fill="#E0F2FE" stroke="#0284C7" />
-    <rect x="34" y="131" width="24" height="24" rx="6" fill="#0284C7" />
-    <text x="46" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">+</text>
-    <text x="68" y="148" font-size="13" font-weight="600" fill="#0369A1">Addition</text>
+    <text x="22" y="32" font-size="13" font-weight="600" fill="#0F172A">Operation</text>
+    <rect x="22" y="42" width="250" height="40" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+    <rect x="34" y="50" width="24" height="24" rx="6" fill="#0284C7" />
+    <text x="46" y="67" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">+</text>
+    <text x="68" y="67" font-size="13" font-weight="600" fill="#0369A1">Addition</text>
 
-    <rect x="282" y="122" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <rect x="294" y="131" width="24" height="24" rx="6" fill="#F1F5F9" />
-    <text x="306" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">−</text>
-    <text x="328" y="148" font-size="13" font-weight="600" fill="#475569">Subtraction</text>
+    <rect x="282" y="42" width="250" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="294" y="50" width="24" height="24" rx="6" fill="#F1F5F9" />
+    <text x="306" y="67" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">−</text>
+    <text x="328" y="67" font-size="13" font-weight="600" fill="#475569">Subtraction</text>
 
-    <rect x="22" y="172" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <rect x="34" y="181" width="24" height="24" rx="6" fill="#F1F5F9" />
-    <text x="46" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">×</text>
-    <text x="68" y="198" font-size="13" font-weight="600" fill="#475569">Multiplication</text>
+    <rect x="22" y="90" width="250" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="34" y="98" width="24" height="24" rx="6" fill="#F1F5F9" />
+    <text x="46" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">×</text>
+    <text x="68" y="115" font-size="13" font-weight="600" fill="#475569">Multiplication</text>
 
-    <rect x="282" y="172" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <rect x="294" y="181" width="24" height="24" rx="6" fill="#F1F5F9" />
-    <text x="306" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">÷</text>
-    <text x="328" y="198" font-size="13" font-weight="600" fill="#475569">Division</text>
+    <rect x="282" y="90" width="250" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="294" y="98" width="24" height="24" rx="6" fill="#F1F5F9" />
+    <text x="306" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">÷</text>
+    <text x="328" y="115" font-size="13" font-weight="600" fill="#475569">Division</text>
 
-    <text x="22" y="242" font-size="13" font-weight="600" fill="#0F172A">First Number (Binary)</text>
-    <rect x="22" y="252" width="250" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
-    <text x="36" y="280" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">101.1</text>
+    <!-- First Number Base + Input -->
+    <text x="22" y="158" font-size="12" font-weight="600" fill="#0F172A">First Number Base</text>
+    <rect x="22" y="166" width="250" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="36" y="191" font-size="13" font-weight="500" fill="#0F172A">Octal (Base 8)</text>
+    <rect x="22" y="214" width="250" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="36" y="242" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">12</text>
 
-    <text x="282" y="242" font-size="13" font-weight="600" fill="#0F172A">Second Number (Binary)</text>
-    <rect x="282" y="252" width="250" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
-    <text x="296" y="280" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">1.01</text>
+    <!-- Second Number Base + Input -->
+    <text x="282" y="158" font-size="12" font-weight="600" fill="#0F172A">Second Number Base</text>
+    <rect x="282" y="166" width="250" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="296" y="191" font-size="13" font-weight="500" fill="#0F172A">Hexadecimal (Base 16)</text>
+    <rect x="282" y="214" width="250" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="296" y="242" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">A</text>
 
-    <rect x="22" y="318" width="406" height="44" rx="10" fill="#0284C7" />
-    <text x="225" y="345" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Calculate</text>
-    <rect x="438" y="318" width="94" height="44" rx="10" fill="#F1F5F9" stroke="#E2E8F0" />
-    <text x="485" y="345" text-anchor="middle" font-size="15" font-weight="600" fill="#0F172A">Clear</text>
+    <!-- Result Base -->
+    <text x="22" y="286" font-size="12" font-weight="600" fill="#0F172A">Result Base</text>
+    <rect x="22" y="294" width="510" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="36" y="319" font-size="13" font-weight="500" fill="#0F172A">Binary (Base 2)</text>
+
+    <!-- Buttons -->
+    <rect x="22" y="388" width="406" height="44" rx="10" fill="#0284C7" />
+    <text x="225" y="415" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Calculate</text>
+    <rect x="438" y="388" width="94" height="44" rx="10" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="485" y="415" text-anchor="middle" font-size="15" font-weight="600" fill="#0F172A">Clear</text>
   </g>
 
-  <!-- Right Panel: Result Card -->
-  <g transform="translate(612, 160)">
-    <rect width="556" height="270" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
-    <rect x="22" y="20" width="126" height="26" rx="13" fill="#E0F2FE" />
-    <text x="85" y="37" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">Binary (Base 2)</text>
+  <!-- Right Panel: Mixed-Base Result Card -->
+  <g transform="translate(612, 152)">
+    <rect width="556" height="278" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <rect x="22" y="20" width="98" height="26" rx="13" fill="#F1F5F9" />
+    <text x="71" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">OCT + HEX</text>
+    <rect x="128" y="20" width="166" height="26" rx="13" fill="#E0F2FE" />
+    <text x="211" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">Result: Binary (Base 2)</text>
     <rect x="426" y="18" width="108" height="30" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
     <text x="480" y="37" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
 
     <rect x="22" y="64" width="512" height="98" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="38" y="92" font-size="15" fill="#64748B" font-family="ui-monospace, Menlo, monospace">101.1₂ + 1.01₂ =</text>
-    <text x="38" y="136" font-size="32" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">110.11</text>
-    <text x="160" y="140" font-size="16" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">2</text>
+    <text x="38" y="92" font-size="15" fill="#64748B" font-family="ui-monospace, Menlo, monospace">(12)₈ + (A)₁₆ =</text>
+    <text x="38" y="136" font-size="32" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">10100</text>
+    <text x="142" y="140" font-size="16" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">2</text>
 
-    <rect x="22" y="180" width="250" height="66" rx="8" fill="#F1F5F9" />
+    <rect x="22" y="180" width="250" height="68" rx="8" fill="#F1F5F9" />
     <text x="34" y="202" font-size="10" font-weight="600" fill="#64748B">DECIMAL EQUIVALENT</text>
-    <text x="34" y="228" font-size="14" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">5.5 + 1.25 = 6.75</text>
+    <text x="34" y="228" font-size="14" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">10 + 10 = 20</text>
 
-    <rect x="284" y="180" width="250" height="66" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+    <rect x="284" y="180" width="250" height="68" rx="8" fill="#E0F2FE" stroke="#0284C7" />
     <text x="296" y="202" font-size="10" font-weight="600" fill="#0369A1">RESULT (BINARY)</text>
-    <text x="296" y="228" font-size="14" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">110.11</text>
+    <text x="296" y="228" font-size="14" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">10100</text>
   </g>
 
   <!-- Footer Strip -->

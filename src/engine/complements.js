@@ -43,6 +43,18 @@ export const COMPLEMENT_TYPES = [
     base: 'decimal',
     isRadixMinusOne: false,
   },
+  {
+    id: 'fifteens',
+    name: "15's Complement",
+    base: 'hexadecimal',
+    isRadixMinusOne: true,
+  },
+  {
+    id: 'sixteens',
+    name: "16's Complement",
+    base: 'hexadecimal',
+    isRadixMinusOne: false,
+  },
 ];
 
 export function computeComplement(rawInput, complementId) {
@@ -168,7 +180,9 @@ export function computeComplement(rawInput, complementId) {
       ? "1's Complement"
       : config.base === 'octal'
         ? "7's Complement"
-        : "9's Complement";
+        : config.base === 'hexadecimal'
+          ? "15's Complement"
+          : "9's Complement";
 
   const unitStr = hasDot ? `0.${'0'.repeat(fracCount - 1)}1` : '1';
 
