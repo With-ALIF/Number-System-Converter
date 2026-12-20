@@ -1,28 +1,24 @@
 import { useState } from 'react';
 import { COMPLEMENT_TYPES, computeComplement } from '../engine/complements.js';
-import { NUMBER_SYSTEMS } from '../engine/validator.js';
+import { NUMBER_SYSTEMS, NUMBER_SYSTEM_LIST } from '../engine/validator.js';
+import NumberSystemSelector from './NumberSystemSelector.jsx';
 import { CheckIcon, CopyIcon } from './Icons.jsx';
 
 export default function Complements() {
   const [complementId, setComplementId] = useState('twos');
+  const [inputBase, setInputBase] = useState('binary');
   const [inputValue, setInputValue] = useState('');
   const [copied, setCopied] = useState(false);
 
   const selectedConfig =
     COMPLEMENT_TYPES.find((c) => c.id === complementId) || COMPLEMENT_TYPES[0];
-  const system = NUMBER_SYSTEMS[selectedConfig.base];
+  const sourceSystem = NUMBER_SYSTEMS[inputBase];
 
   const trimmed = inputValue.trim();
   const outcome =
-    trimmed.length > 0 ? computeComplement(inputValue, complementId) : null;
-
-  const handleSelectType = (nextId) => {
-    const nextConfig = COMPLEMENT_TYPES.find((c) => c.id === nextId);
-    setComplementId(nextId);
-    if (nextConfig && nextConfig.base !== selectedConfig.base) {
-      setInputValue('');
-    }
-  };
+    trimmed.length > 0
+      ? computeComplement(inputValue, complementId, inputBase)
+      : null;
 
   const handleCopy = async () => {
     if (!outcome || !outcome.valid) return;
@@ -61,7 +57,7 @@ export default function Complements() {
                   role="radio"
                   aria-checked={complementId === item.id}
                   className={`comp-btn ${complementId === item.id ? 'is-active' : ''}`}
-                  onClick={() => handleSelectType(item.id)}
+                  onClick={() => setComplementId(item.id)}
                 >
                   <span className="comp-btn-title">{item.name}</span>
                 </button>
@@ -70,9 +66,19 @@ export default function Complements() {
           </div>
 
           <div className="input-group">
+            <NumberSystemSelector
+              id="comp-input-base"
+              label="Input Number Base"
+              value={inputBase}
+              systems={NUMBER_SYSTEM_LIST}
+              onChange={(val) => setInputBase(val)}
+            />
+          </div>
+
+          <div className="input-group">
             <div className="label-row">
               <label htmlFor="comp-input" className="field-label">
-                Enter {system.name} Number (Base {system.radix})
+                Enter {sourceSystem.name} Number (Base {sourceSystem.radix})
               </label>
             </div>
             <div className="comp-input-row">
@@ -82,7 +88,7 @@ export default function Complements() {
                 className={`number-input mono ${outcome && !outcome.valid ? 'has-error' : ''}`}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder={`Enter ${system.name.toLowerCase()} number (supports - and .)`}
+                placeholder={`Enter ${sourceSystem.name.toLowerCase()} number (supports - and .)`}
                 autoComplete="off"
                 spellCheck="false"
               />
@@ -107,8 +113,8 @@ export default function Complements() {
             <div className="empty-state">
               <p className="empty-title">Automatic Complement Calculator</p>
               <p className="empty-subtitle">
-                Enter a {system.name} number above to automatically compute its{' '}
-                <strong>{selectedConfig.name}</strong>.
+                Enter a {sourceSystem.name} number above to automatically compute
+                its <strong>{selectedConfig.name}</strong>.
               </p>
             </div>
           </section>
@@ -134,13 +140,22 @@ export default function Complements() {
               <div className="result-expression">
                 <span className="expr-source">
                   {outcome.config.name} of {outcome.input}
-                  <sub>{outcome.system.radix}</sub> =
+                  <sub>{outcome.sourceSystem.radix}</sub> =
                 </span>
               </div>
               <div className="result-value-wrap">
                 <output className="result-value">{outcome.result}</output>
                 <sub className="result-radix">{outcome.system.radix}</sub>
               </div>
+              {outcome.steps.conversionStep && (
+                <p className="truncation-note">
+                  Converted to {outcome.system.name}:{' '}
+                  <code>
+                    {outcome.convertedTargetInput}
+                    <sub>{outcome.system.radix}</sub>
+                  </code>
+                </p>
+              )}
               {outcome.overflowCarry && (
                 <p className="truncation-note">
                   Overflow carry (1) discarded for {outcome.digitCount}-digit width.
@@ -182,10 +197,24 @@ export default function Complements() {
             </div>
 
             <div className="step-sections">
+              {outcome.steps.conversionStep && (
+                <div className="step-block">
+                  <h3 className="step-block-title">
+                    {outcome.steps.conversionStep.title}
+                  </h3>
+                  <div className="step-takeaway">
+                    <span className="takeaway-label">Converted Value</span>
+                    <code className="takeaway-value">
+                      {outcome.steps.conversionStep.expression}
+                    </code>
+                  </div>
+                </div>
+              )}
+
               <div className="step-block">
                 <h3 className="step-block-title">
                   {outcome.steps.addOneStep
-                    ? `Step 1: Invert / Subtract Each Digit (${outcome.diminishedResult})`
+                    ? `Invert / Subtract Each Digit (${outcome.diminishedResult})`
                     : 'Digit-by-Digit Transformation'}
                 </h3>
                 <div className="mapping-grid">

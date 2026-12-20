@@ -1,7 +1,9 @@
 import {
+  MAX_FRACTION_DIGITS,
   bigIntToChar,
   bigIntToString,
   charToBigInt,
+  convertRationalToBase,
   stringToBigInt,
 } from './converter.js';
 import { NUMBER_SYSTEMS, validateInput } from './validator.js';
@@ -57,10 +59,18 @@ export const COMPLEMENT_TYPES = [
   },
 ];
 
-export function computeComplement(rawInput, complementId) {
+export function computeComplement(rawInput, complementId, inputBase = null) {
   const config = COMPLEMENT_TYPES.find((c) => c.id === complementId);
   if (!config) {
     return { valid: false, error: `Unsupported complement type: "${complementId}".` };
+  }
+
+  const sourceBase = inputBase || config.base;
+  const sourceSystem = NUMBER_SYSTEMS[sourceBase];
+  const system = NUMBER_SYSTEMS[config.base];
+
+  if (!sourceSystem) {
+    return { valid: false, error: `Unsupported input base: "${sourceBase}".` };
   }
 
   const trimmed = typeof rawInput === 'string' ? rawInput.trim() : '';
@@ -81,19 +91,52 @@ export function computeComplement(rawInput, complementId) {
     };
   }
 
-  const validation = validateInput(unsignedRaw, config.base);
+  const validation = validateInput(unsignedRaw, sourceBase);
   if (!validation.valid) {
     return validation;
   }
 
-  const system = NUMBER_SYSTEMS[config.base];
   const parts = validation.cleaned.split('.');
-  const intStr = parts[0] === '' ? '0' : parts[0];
-  const fracStr = parts.length === 2 ? parts[1] : '';
-  const hasDot = fracStr.length > 0;
-  const cleanDigitsDisplay = hasDot ? `${intStr}.${fracStr}` : intStr;
-  const displayInput = isNegative ? `-${cleanDigitsDisplay}` : cleanDigitsDisplay;
+  const rawIntStr = parts[0] === '' ? '0' : parts[0];
+  const rawFracStr = parts.length === 2 ? parts[1] : '';
+  const rawHasDot = rawFracStr.length > 0;
+  const cleanSourceDisplay = rawHasDot ? `${rawIntStr}.${rawFracStr}` : rawIntStr;
+  const displayInput = isNegative ? `-${cleanSourceDisplay}` : cleanSourceDisplay;
 
+  let intStr = rawIntStr;
+  let fracStr = rawFracStr;
+  let hasDot = rawHasDot;
+  let conversionStep = null;
+
+  if (sourceBase !== config.base) {
+    const intBigInt = stringToBigInt(validation.integerPart, sourceSystem.radix);
+    const fracNum = validation.hasFraction
+      ? stringToBigInt(validation.fractionPart, sourceSystem.radix)
+      : 0n;
+    const fracDen = validation.hasFraction
+      ? BigInt(sourceSystem.radix) ** BigInt(validation.fractionPart.length)
+      : 1n;
+
+    const converted = convertRationalToBase(
+      intBigInt,
+      fracNum,
+      fracDen,
+      system.radix,
+      MAX_FRACTION_DIGITS
+    );
+
+    intStr = converted.integerResult;
+    fracStr = converted.fractionResult;
+    hasDot = fracStr.length > 0;
+
+    conversionStep = {
+      title: `Convert ${sourceSystem.name} to ${system.name}`,
+      expression: `${cleanSourceDisplay}${sourceSystem.radixSubscript} = ${converted.result}${system.radixSubscript}`,
+      isTruncated: converted.isTruncated,
+    };
+  }
+
+  const targetDigitsDisplay = hasDot ? `${intStr}.${fracStr}` : intStr;
   const intCount = intStr.length;
   const fracCount = fracStr.length;
   const totalDigits = intCount + fracCount;
@@ -142,7 +185,9 @@ export function computeComplement(rawInput, complementId) {
       valid: true,
       config,
       system,
+      sourceSystem,
       input: displayInput,
+      convertedTargetInput: targetDigitsDisplay,
       isNegative,
       digitCount: totalDigits,
       diminishedResult,
@@ -151,10 +196,11 @@ export function computeComplement(rawInput, complementId) {
       steps: {
         title: `${config.name} Calculation Steps`,
         intro: isNegative
-          ? `Negative input (${displayInput}${system.radixSubscript}) detected. In ${config.name}, −N is represented by taking the ${config.name} of its magnitude ${cleanDigitsDisplay}${system.radixSubscript}.`
+          ? `Negative input (${displayInput}${sourceSystem.radixSubscript}) detected. In ${config.name}, −N is represented by taking the ${config.name} of its ${system.name} magnitude ${targetDigitsDisplay}${system.radixSubscript}.`
           : config.base === 'binary'
             ? `To find the 1's Complement, invert every bit of the binary number (0 becomes 1, and 1 becomes 0) on both sides of the radix point.`
-            : `To find the ${config.name}, subtract each digit of ${cleanDigitsDisplay}${system.radixSubscript} from ${maxDigit.toString()}.`,
+            : `To find the ${config.name}, subtract each digit of ${targetDigitsDisplay}${system.radixSubscript} from ${maxDigit.toString()}.`,
+        conversionStep,
         digitSteps,
         addOneStep: null,
         summary: `Final ${config.name}: ${diminishedResult}${system.radixSubscript}`,
@@ -194,7 +240,9 @@ export function computeComplement(rawInput, complementId) {
     valid: true,
     config,
     system,
+    sourceSystem,
     input: displayInput,
+    convertedTargetInput: targetDigitsDisplay,
     isNegative,
     digitCount: totalDigits,
     diminishedResult,
@@ -203,11 +251,12 @@ export function computeComplement(rawInput, complementId) {
     steps: {
       title: `${config.name} Calculation Steps`,
       intro: isNegative
-        ? `Negative input (${displayInput}${system.radixSubscript}) detected. In ${config.name}, −N is represented by taking the ${diminishedName} of its magnitude ${cleanDigitsDisplay}${system.radixSubscript} and adding ${unitStr} to the rightmost digit.`
+        ? `Negative input (${displayInput}${sourceSystem.radixSubscript}) detected. In ${config.name}, −N is represented by taking the ${diminishedName} of its ${system.name} magnitude ${targetDigitsDisplay}${system.radixSubscript} and adding ${unitStr} to the rightmost digit.`
         : `To find the ${config.name}, first compute the ${diminishedName} and then add ${unitStr} to the least significant digit.`,
+      conversionStep,
       digitSteps,
       addOneStep: {
-        title: `Step 2: Add ${unitStr} to ${diminishedName}`,
+        title: `Add ${unitStr} to ${diminishedName}`,
         expression: `${diminishedResult} + ${unitStr} = ${finalResult}`,
         explanation: addOneExplanation,
       },
