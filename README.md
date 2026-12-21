@@ -22,8 +22,12 @@
 - **Fractional & Signed Support:** Supports fixed-point fractional binary numbers and negative binary inputs via Two's Complement alignment, complete with bit-by-bit truth-table explanations.
 
 ### 4. Number System Complements
-- **Supported Complements:** `1's`, `2's` (Binary), `7's`, `8's` (Octal), `9's`, and `10's` (Decimal).
-- **Live Auto-Calculation:** Computes results automatically while typing, preserving leading zeros/bit width and supporting **fractional** and **negative** inputs with digit-by-digit step breakdowns.
+- **Supported Complements:** `1's`, `2's` (Binary), `7's`, `8's` (Octal), `9's`, `10's` (Decimal), `15's`, and `16's` (Hexadecimal).
+- **Cross-Base & Live Auto-Calculation:** Supports selecting an independent input base (Binary, Octal, Decimal, or Hexadecimal), computes results automatically while typing, and handles **fractional** and **negative** inputs with digit-by-digit step breakdowns.
+
+### 5. Complement Arithmetic
+- **Operations & Methods:** Signed **Addition (`A + B`)** and **Subtraction (`A − B`)** using **1's Complement** or **2's Complement** across **Decimal**, **Octal**, and **Hexadecimal** inputs.
+- **Automatic Bit Sizing & Flags:** Converts inputs to signed binary (`8-bit`, `16-bit`, `32-bit`+), displays step-by-step binary addition, and reports **Binary Result**, **Final Decimal**, **Bit Length**, **Carry**, **Sign Bit**, and **Overflow** in separate stat cards.
 
 ---
 
@@ -40,6 +44,9 @@
 
 ### Complements 
 ![Numora Complements UI](./assets/complements-ui.svg)
+
+### Complement Arithmetic
+![Numora Complement Arithmetic UI](./assets/complement-arithmetic-ui.svg)
 
 
 ---

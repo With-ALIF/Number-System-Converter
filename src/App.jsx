@@ -5,6 +5,7 @@ import Converter from './components/Converter.jsx';
 import Arithmetic from './components/Arithmetic.jsx';
 import Bitwise from './components/Bitwise.jsx';
 import Complements from './components/Complements.jsx';
+import ComplementArithmetic from './components/ComplementArithmetic.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
@@ -27,6 +28,8 @@ export default function App() {
             <Bitwise />
           ) : activePage === 'complements' ? (
             <Complements />
+          ) : activePage === 'complement-arithmetic' ? (
+            <ComplementArithmetic />
           ) : (
             <Converter
               inputValue={inputValue}

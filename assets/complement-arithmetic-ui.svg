@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1200" height="760" fill="#F8FAFC" />
+
+  <!-- Header -->
+  <rect width="1200" height="58" fill="#FFFFFF" />
+  <line x1="0" y1="58" x2="1200" y2="58" stroke="#E2E8F0" stroke-width="1" />
+  <g transform="translate(32, 12)">
+    <rect x="1" y="1" width="32" height="32" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+    <path d="M9.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M22.5 23V9" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M9.5 9.5L22.5 22.5" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+    <text x="44" y="16" font-size="16" font-weight="700" fill="#0F172A">Numora</text>
+    <text x="44" y="30" font-size="11" font-weight="500" fill="#64748B">Number System Suite</text>
+  </g>
+  <g transform="translate(656, 11)">
+    <rect width="512" height="36" rx="10" fill="#F1F5F9" />
+    <text x="46" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Converter</text>
+    <text x="134" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Arithmetic</text>
+    <text x="212" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Bitwise</text>
+    <text x="298" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Complements</text>
+    <rect x="358" y="4" width="150" height="28" rx="7" fill="#FFFFFF" />
+    <text x="433" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">Comp. Arithmetic</text>
+  </g>
+
+  <!-- Hero -->
+  <g transform="translate(600, 84)" text-anchor="middle">
+    <rect x="-105" y="-14" width="210" height="22" rx="11" fill="#E0F2FE" />
+    <text x="0" y="1" font-size="11" font-weight="600" fill="#0369A1">Arbitrary-Precision BigInt Engine</text>
+    <text x="0" y="28" font-size="24" font-weight="700" fill="#0F172A">Complement Arithmetic</text>
+    <text x="0" y="48" font-size="13" fill="#475569">Add or subtract signed Decimal, Octal, or Hexadecimal integers using 1's or 2's Complement binary arithmetic.</text>
+  </g>
+
+  <!-- Left Panel: Form + Result Card -->
+  <g transform="translate(32, 152)">
+    <rect width="510" height="296" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <rect x="20" y="16" width="470" height="36" rx="10" fill="#F1F5F9" />
+    <text x="138" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">1's Complement</text>
+    <rect x="255" y="20" width="231" height="28" rx="7" fill="#FFFFFF" />
+    <text x="370" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="#0369A1">2's Complement</text>
+
+    <text x="20" y="74" font-size="12" font-weight="600" fill="#0F172A">Operation</text>
+    <rect x="20" y="82" width="230" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="64" y="106" font-size="13" font-weight="600" fill="#475569">+  Addition (A + B)</text>
+    <rect x="260" y="82" width="230" height="38" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+    <rect x="270" y="89" width="24" height="24" rx="6" fill="#0284C7" />
+    <text x="282" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">−</text>
+    <text x="304" y="106" font-size="13" font-weight="600" fill="#0369A1">Subtraction (A − B)</text>
+
+    <text x="20" y="142" font-size="12" font-weight="600" fill="#0F172A">First Number Base</text>
+    <rect x="20" y="150" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="32" y="173" font-size="13" fill="#0F172A">Decimal (Base 10)</text>
+    <rect x="20" y="192" width="230" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="34" y="218" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">22</text>
+
+    <text x="260" y="142" font-size="12" font-weight="600" fill="#0F172A">Second Number Base</text>
+    <rect x="260" y="150" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="272" y="173" font-size="13" fill="#0F172A">Decimal (Base 10)</text>
+    <rect x="260" y="192" width="230" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="274" y="218" font-size="16" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">13</text>
+
+    <rect x="20" y="246" width="368" height="36" rx="9" fill="#0284C7" />
+    <text x="204" y="269" text-anchor="middle" font-size="13.5" font-weight="600" fill="#FFFFFF">Calculate (A − B)</text>
+    <rect x="398" y="246" width="92" height="36" rx="9" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="444" y="269" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Clear</text>
+
+    <!-- Result Card -->
+    <g transform="translate(0, 310)">
+      <rect width="510" height="256" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+      <rect x="20" y="16" width="120" height="24" rx="12" fill="#E0F2FE" />
+      <text x="80" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">2's Complement</text>
+      <rect x="148" y="16" width="54" height="24" rx="12" fill="#F1F5F9" />
+      <text x="175" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">8-bit</text>
+      <rect x="382" y="14" width="108" height="28" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+      <text x="436" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
+
+      <rect x="20" y="50" width="470" height="70" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+      <text x="34" y="72" font-size="13" fill="#64748B" font-family="ui-monospace, Menlo, monospace">(22) − (13) =</text>
+      <text x="34" y="106" font-size="26" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">9</text>
+      <text x="54" y="110" font-size="14" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">10</text>
+
+      <!-- 6 Individual Cards -->
+      <rect x="20" y="132" width="148" height="50" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+      <text x="30" y="149" font-size="10" font-weight="600" fill="#0369A1">BINARY RESULT</text>
+      <text x="30" y="170" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">00001001₂</text>
+
+      <rect x="181" y="132" width="148" height="50" rx="8" fill="#F1F5F9" />
+      <text x="191" y="149" font-size="10" font-weight="600" fill="#64748B">FINAL DECIMAL</text>
+      <text x="191" y="170" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">9</text>
+
+      <rect x="342" y="132" width="148" height="50" rx="8" fill="#F1F5F9" />
+      <text x="352" y="149" font-size="10" font-weight="600" fill="#64748B">BIT LENGTH</text>
+      <text x="352" y="170" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">8 bits</text>
+
+      <rect x="20" y="190" width="148" height="50" rx="8" fill="#F1F5F9" />
+      <text x="30" y="207" font-size="10" font-weight="600" fill="#64748B">CARRY</text>
+      <text x="30" y="228" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">1</text>
+
+      <rect x="181" y="190" width="148" height="50" rx="8" fill="#F1F5F9" />
+      <text x="191" y="207" font-size="10" font-weight="600" fill="#64748B">SIGN BIT</text>
+      <text x="191" y="228" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">0</text>
+
+      <rect x="342" y="190" width="148" height="50" rx="8" fill="#F1F5F9" />
+      <text x="352" y="207" font-size="10" font-weight="600" fill="#64748B">OVERFLOW</text>
+      <text x="352" y="228" font-size="12.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">0 (No)</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: 4-Step Explanation -->
+  <g transform="translate(564, 152)">
+    <rect width="604" height="566" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="24" y="34" font-size="18" font-weight="700" fill="#0F172A">2's Complement Subtraction Steps</text>
+    <text x="24" y="54" font-size="13" fill="#475569">Bit Length: <tspan font-weight="700" fill="#0F172A">8 bits</tspan></text>
+    <rect x="454" y="18" width="126" height="28" rx="8" fill="#F1F5F9" />
+    <text x="517" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">22 − 13 = 9</text>
+
+    <!-- Step 1 -->
+    <rect x="24" y="72" width="556" height="106" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="38" y="96" font-size="14" font-weight="600" fill="#0F172A">Step 1: 8-Bit Signed 2's Complement Representation</text>
+    <rect x="38" y="108" width="528" height="26" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="48" y="125" font-size="12.5" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">First (A):   A = 22₁₀ → 00010110₂</text>
+    <rect x="38" y="140" width="528" height="26" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="48" y="157" font-size="12.5" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">Second (B):  B = 13₁₀ → 00001101₂</text>
+
+    <!-- Step 2 -->
+    <rect x="24" y="190" width="556" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="38" y="214" font-size="14" font-weight="600" fill="#0F172A">Step 2: Negate B as −B (2's Complement)</text>
+    <text x="38" y="234" font-size="12" fill="#475569">Subtraction A − B is computed as A + (−B) using 2's complement.</text>
+    <rect x="38" y="244" width="528" height="32" rx="6" fill="#F1F5F9" />
+    <text x="48" y="264" font-size="12" font-weight="600" fill="#475569">Operand B</text>
+    <text x="554" y="264" text-anchor="end" font-size="13" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">−B (-13₁₀) = 11110011₂</text>
+
+    <!-- Step 3 -->
+    <rect x="24" y="298" width="556" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="38" y="322" font-size="14" font-weight="600" fill="#0F172A">Step 3: Signed Binary Addition (A + (−B))</text>
+    <text x="38" y="342" font-size="12" fill="#475569">Carry: 1 · Sign Bit (MSB): 0 · Overflow: No</text>
+    <rect x="38" y="352" width="528" height="32" rx="6" fill="#F1F5F9" />
+    <text x="48" y="372" font-size="12" font-weight="600" fill="#475569">Binary Sum</text>
+    <text x="554" y="372" text-anchor="end" font-size="13" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">00010110 + 11110011 = 1 00001001</text>
+
+    <!-- Final Summary -->
+    <rect x="24" y="410" width="556" height="44" rx="8" fill="#F1F5F9" />
+    <text x="38" y="437" font-size="13" font-weight="600" fill="#475569">Final Decimal Result</text>
+    <text x="564" y="437" text-anchor="end" font-size="14.5" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">22 − 13 = 9</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect y="730" width="1200" height="30" fill="#FFFFFF" />
+  <line x1="0" y1="730" x2="1200" y2="730" stroke="#E2E8F0" />
+  <text x="600" y="749" text-anchor="middle" font-size="11" fill="#64748B">© 2026 Numora. All rights reserved. · Developed with ❤️ by Alif</text>
+</svg>

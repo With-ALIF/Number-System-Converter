@@ -4,6 +4,7 @@ export default function HeroSection({ activePage }) {
     arithmetic: 'Number System Arithmetic',
     bitwise: 'Bitwise Operations',
     complements: 'Number System Complements',
+    'complement-arithmetic': 'Complement Arithmetic',
   };
 
   return (
@@ -29,6 +30,12 @@ export default function HeroSection({ activePage }) {
               1&apos;s, 2&apos;s, 7&apos;s, 8&apos;s, 9&apos;s, 10&apos;s,
               15&apos;s, and 16&apos;s Complement calculator with live results
               and step-by-step explanations.
+            </>
+          ) : activePage === 'complement-arithmetic' ? (
+            <>
+              Add or subtract signed Decimal, Octal, or Hexadecimal integers
+              using 1&apos;s or 2&apos;s Complement binary arithmetic with carry
+              and sign detection.
             </>
           ) : (
             <>

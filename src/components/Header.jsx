@@ -54,6 +54,13 @@ export default function Header({ activePage, onChangePage }) {
           >
             Complements
           </button>
+          <button
+            type="button"
+            className={`page-tab ${activePage === 'complement-arithmetic' ? 'is-active' : ''}`}
+            onClick={() => onChangePage('complement-arithmetic')}
+          >
+            Comp. Arithmetic
+          </button>
         </nav>
       </div>
     </header>

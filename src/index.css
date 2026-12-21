@@ -1429,14 +1429,16 @@ code,
   }
 
   .page-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     width: 100%;
   }
 
   .page-tab {
-    padding: 0.44rem 0.35rem;
-    font-size: 0.78rem;
+    flex: 1 1 auto;
+    padding: 0.42rem 0.45rem;
+    font-size: 0.76rem;
     text-align: center;
     white-space: nowrap;
   }

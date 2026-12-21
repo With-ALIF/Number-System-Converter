@@ -12,13 +12,14 @@
     <text x="44" y="16" font-size="16" font-weight="700" fill="#0F172A">Numora</text>
     <text x="44" y="30" font-size="11" font-weight="500" fill="#64748B">Number System Suite</text>
   </g>
-  <g transform="translate(780, 11)">
-    <rect width="388" height="36" rx="10" fill="#F1F5F9" />
-    <text x="50" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Converter</text>
-    <text x="145" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Arithmetic</text>
-    <text x="235" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Bitwise</text>
-    <rect x="280" y="4" width="104" height="28" rx="7" fill="#FFFFFF" />
-    <text x="332" y="23" text-anchor="middle" font-size="13" font-weight="600" fill="#0369A1">Complements</text>
+  <g transform="translate(656, 11)">
+    <rect width="512" height="36" rx="10" fill="#F1F5F9" />
+    <text x="46" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Converter</text>
+    <text x="134" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Arithmetic</text>
+    <text x="212" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Bitwise</text>
+    <rect x="248" y="4" width="104" height="28" rx="7" fill="#FFFFFF" />
+    <text x="300" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">Complements</text>
+    <text x="433" y="23" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">Comp. Arithmetic</text>
   </g>
 
   <!-- Hero -->
@@ -30,66 +31,80 @@
   </g>
 
   <!-- Left Panel -->
-  <g transform="translate(32, 152)">
-    <rect width="510" height="332" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
-    <text x="20" y="32" font-size="13" font-weight="600" fill="#0F172A">Complement Type</text>
+  <g transform="translate(32, 150)">
+    <rect width="510" height="386" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="20" y="30" font-size="13" font-weight="600" fill="#0F172A">Complement Type</text>
 
-    <rect x="20" y="42" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="34" y="65" font-size="13" font-weight="700" fill="#475569">1's Complement</text>
+    <rect x="20" y="40" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="34" y="62" font-size="13" font-weight="700" fill="#475569">1's Complement</text>
 
-    <rect x="260" y="42" width="230" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" />
-    <text x="274" y="65" font-size="13" font-weight="700" fill="#0369A1">2's Complement</text>
+    <rect x="260" y="40" width="230" height="34" rx="8" fill="#E0F2FE" stroke="#0284C7" />
+    <text x="274" y="62" font-size="13" font-weight="700" fill="#0369A1">2's Complement</text>
 
-    <rect x="20" y="86" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="34" y="109" font-size="13" font-weight="700" fill="#475569">7's Complement</text>
+    <rect x="20" y="82" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="34" y="104" font-size="13" font-weight="700" fill="#475569">7's Complement</text>
 
-    <rect x="260" y="86" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="274" y="109" font-size="13" font-weight="700" fill="#475569">8's Complement</text>
+    <rect x="260" y="82" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="274" y="104" font-size="13" font-weight="700" fill="#475569">8's Complement</text>
 
-    <rect x="20" y="130" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="34" y="153" font-size="13" font-weight="700" fill="#475569">9's Complement</text>
+    <rect x="20" y="124" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="34" y="146" font-size="13" font-weight="700" fill="#475569">9's Complement</text>
 
-    <rect x="260" y="130" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="274" y="153" font-size="13" font-weight="700" fill="#475569">10's Complement</text>
+    <rect x="260" y="124" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="274" y="146" font-size="13" font-weight="700" fill="#475569">10's Complement</text>
 
-    <rect x="20" y="174" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="34" y="197" font-size="13" font-weight="700" fill="#475569">15's Complement</text>
+    <rect x="20" y="166" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="34" y="188" font-size="13" font-weight="700" fill="#475569">15's Complement</text>
 
-    <rect x="260" y="174" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="274" y="197" font-size="13" font-weight="700" fill="#475569">16's Complement</text>
+    <rect x="260" y="166" width="230" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="274" y="188" font-size="13" font-weight="700" fill="#475569">16's Complement</text>
 
-    <text x="20" y="238" font-size="13" font-weight="600" fill="#0F172A">Enter Binary Number (Base 2)</text>
-    <rect x="20" y="250" width="370" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
-    <text x="34" y="278" font-size="17" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">-101.01</text>
-    <rect x="400" y="250" width="90" height="44" rx="10" fill="#F1F5F9" stroke="#E2E8F0" />
-    <text x="445" y="277" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">Clear</text>
+    <!-- Input Number Base -->
+    <text x="20" y="224" font-size="12" font-weight="600" fill="#0F172A">Input Number Base</text>
+    <rect x="20" y="232" width="470" height="38" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="34" y="256" font-size="13" font-weight="500" fill="#0F172A">Decimal (Base 10)</text>
+
+    <!-- Number Input -->
+    <text x="20" y="294" font-size="13" font-weight="600" fill="#0F172A">Enter Decimal Number (Base 10)</text>
+    <rect x="20" y="304" width="370" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="34" y="332" font-size="17" font-weight="600" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">10.5</text>
+    <rect x="400" y="304" width="90" height="44" rx="10" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="445" y="331" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">Clear</text>
 
     <!-- Result Card -->
-    <g transform="translate(0, 348)">
-      <rect width="510" height="176" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
-      <rect x="20" y="18" width="168" height="24" rx="12" fill="#E0F2FE" />
-      <text x="104" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">2's Complement · Base 2</text>
-      <rect x="382" y="16" width="108" height="28" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
-      <text x="436" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
+    <g transform="translate(0, 398)">
+      <rect width="510" height="170" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+      <rect x="20" y="16" width="168" height="24" rx="12" fill="#E0F2FE" />
+      <text x="104" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">2's Complement · Base 2</text>
+      <rect x="382" y="14" width="108" height="28" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+      <text x="436" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Copy Result</text>
 
-      <rect x="20" y="56" width="470" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
-      <text x="34" y="84" font-size="14" fill="#64748B" font-family="ui-monospace, Menlo, monospace">2's Complement of -101.01₂ =</text>
-      <text x="34" y="128" font-size="30" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">010.11</text>
-      <text x="150" y="132" font-size="15" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">2</text>
+      <rect x="20" y="50" width="470" height="104" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+      <text x="34" y="74" font-size="14" fill="#64748B" font-family="ui-monospace, Menlo, monospace">2's Complement of 10.5₁₀ =</text>
+      <text x="34" y="114" font-size="28" font-weight="700" fill="#0F172A" font-family="ui-monospace, Menlo, monospace">0101.1</text>
+      <text x="148" y="118" font-size="15" font-weight="600" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">2</text>
+      <text x="34" y="140" font-size="11.5" fill="#64748B">Converted to Binary: 1010.1₂</text>
     </g>
   </g>
 
   <!-- Right Panel: Complement Steps -->
-  <g transform="translate(564, 152)">
-    <rect width="604" height="566" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <g transform="translate(564, 150)">
+    <rect width="604" height="568" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
     <text x="24" y="34" font-size="18" font-weight="700" fill="#0F172A">2's Complement Calculation Steps</text>
-    <text x="24" y="56" font-size="12.5" fill="#475569">Negative input (-101.01₂) detected. Take 1's Complement of 101.01₂ and add 0.01.</text>
+    <text x="24" y="54" font-size="12.5" fill="#475569">Convert Decimal to Binary, take 1's Complement of 1010.1₂, and add 0.1.</text>
+
+    <!-- Conversion Step -->
+    <rect x="24" y="72" width="556" height="84" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="40" y="96" font-size="14" font-weight="600" fill="#0F172A">Convert Decimal to Binary</text>
+    <rect x="40" y="108" width="524" height="36" rx="8" fill="#F1F5F9" />
+    <text x="54" y="131" font-size="12.5" font-weight="600" fill="#475569">Converted Value</text>
+    <text x="548" y="131" text-anchor="end" font-size="14" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">10.5₁₀ = 1010.1₂</text>
 
     <!-- Step 1 Block -->
-    <rect x="24" y="76" width="556" height="232" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="40" y="102" font-size="15" font-weight="600" fill="#0F172A">Step 1: Invert / Subtract Each Digit (010.10)</text>
+    <rect x="24" y="168" width="556" height="176" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="40" y="194" font-size="14" font-weight="600" fill="#0F172A">Invert / Subtract Each Digit (0101.0)</text>
 
-    <g transform="translate(40, 120)" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+    <g transform="translate(40, 210)" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
       <rect width="66" height="68" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
       <text x="33" y="22" font-size="14" font-weight="600" fill="#0F172A">1</text>
       <text x="33" y="38" font-size="12" fill="#64748B">↓</text>
@@ -116,20 +131,20 @@
       <text x="345" y="56" font-size="14" font-weight="700" fill="#0369A1">0</text>
     </g>
 
-    <text x="48" y="216" font-size="12.5" fill="#475569">• Invert integer bits: 1→0, 0→1, 1→0  |  Invert fractional bits: 0→1, 1→0</text>
+    <text x="48" y="308" font-size="12.5" fill="#475569">• Invert integer bits: 1→0, 0→1, 1→0, 0→1  |  Invert fractional bit: 1→0</text>
 
     <!-- Step 2 Block -->
-    <rect x="24" y="324" width="556" height="148" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
-    <text x="40" y="352" font-size="15" font-weight="600" fill="#0F172A">Step 2: Add 0.01 to 1's Complement</text>
-    <text x="40" y="376" font-size="13" fill="#475569">Adding 0.01 to 010.10₂ gives 010.11₂.</text>
-    <rect x="40" y="402" width="524" height="44" rx="8" fill="#F1F5F9" />
-    <text x="56" y="429" font-size="13" font-weight="600" fill="#475569">Sum</text>
-    <text x="548" y="429" text-anchor="end" font-size="15" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">010.10 + 0.01 = 010.11</text>
+    <rect x="24" y="356" width="556" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="40" y="382" font-size="14" font-weight="600" fill="#0F172A">Add 0.1 to 1's Complement</text>
+    <text x="40" y="406" font-size="12.5" fill="#475569">Adding 0.1 to 0101.0₂ gives 0101.1₂.</text>
+    <rect x="40" y="428" width="524" height="42" rx="8" fill="#F1F5F9" />
+    <text x="56" y="454" font-size="13" font-weight="600" fill="#475569">Sum</text>
+    <text x="548" y="454" text-anchor="end" font-size="14.5" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">0101.0 + 0.1 = 0101.1</text>
 
     <!-- Final Summary -->
-    <rect x="24" y="492" width="556" height="48" rx="8" fill="#F1F5F9" />
-    <text x="40" y="521" font-size="13" font-weight="600" fill="#475569">Summary</text>
-    <text x="564" y="521" text-anchor="end" font-size="15" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">Final 2's Complement: 010.11₂</text>
+    <rect x="24" y="502" width="556" height="48" rx="8" fill="#F1F5F9" />
+    <text x="40" y="531" font-size="13" font-weight="600" fill="#475569">Summary</text>
+    <text x="564" y="531" text-anchor="end" font-size="15" font-weight="700" fill="#0369A1" font-family="ui-monospace, Menlo, monospace">Final 2's Complement: 0101.1₂</text>
   </g>
 
   <!-- Footer Strip -->

@@ -53,6 +53,13 @@ export default function Footer({ onChangePage }) {
             >
               Complement
             </button>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => navigateTo('complement-arithmetic')}
+            >
+              Complement Arithmetic
+            </button>
           </nav>
         </div>
 
